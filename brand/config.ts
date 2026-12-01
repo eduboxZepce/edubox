@@ -100,9 +100,6 @@ export const BRAND: BrandConfig = {
   },
 
   /* Shown at the foot of every public page (`<PublicFooter>`). */
-  credits: {
-    developedBy: 'Razvojna agencija Žepče',
-    funding:
-      'Platforma je razvijena u okviru projekta „BizGrow – Inkluzivni i održivi rast poduzetništva”, koji se realizira kroz program „Lokalni ekonomski razvoj u Bosni i Hercegovini (LER u BiH)”. Program financira Vlada Švicarske, a provodi ga konzorcij Caritasa Švicarske i NIRAS-a.',
-  },
+  credits:
+    'Platforma je razvijena od strane Razvojne agencije Žepče u okviru projekta „BizGrow – Inkluzivni i održivi rast poduzetništva”, koji se realizira kroz program „Lokalni ekonomski razvoj u Bosni i Hercegovini (LER u BiH)”. Program financira Vlada Švicarske, a provodi ga konzorcij Caritasa Švicarske i NIRAS-a.',
 };

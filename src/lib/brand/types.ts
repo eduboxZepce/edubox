@@ -98,11 +98,11 @@ export type BrandConfig = {
    * foot of every public page. Donor-funded projects usually *require* this
    * acknowledgement, so it is config rather than copy: a different client
    * either has their own or leaves it out (`undefined` hides the block).
+   *
+   * One string, printed as written, rather than separate fields for the
+   * organisation and the programme: the sentence declines the organisation's
+   * name ("od strane Razvojne agencije Žepče"), and a case ending cannot be
+   * derived from a stored name.
    */
-  credits?: {
-    /** The organisation that developed the platform. */
-    developedBy: string;
-    /** The funding acknowledgement, one or two sentences, printed as given. */
-    funding?: string;
-  };
+  credits?: string;
 };

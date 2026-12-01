@@ -121,18 +121,9 @@ export default async function PublicFooter() {
          * this client — the next copy of the repo has its own or none.
          */}
         {SITE.credits ? (
-          <Stack spacing={0.75} sx={{ mb: 2.5, maxWidth: 820 }}>
-            <Typography variant="body2">
-              {/* "Razvoj platforme:" rather than "razvila/razvio" — the name is
-                  config, so the sentence must not need its grammatical gender. */}
-              Razvoj platforme: <strong>{SITE.credits.developedBy}</strong>
-            </Typography>
-            {SITE.credits.funding ? (
-              <Typography variant="body2" color="text.secondary">
-                {SITE.credits.funding}
-              </Typography>
-            ) : null}
-          </Stack>
+          <Typography variant="body2" color="text.secondary" sx={{ mb: 2.5, maxWidth: 820 }}>
+            {SITE.credits}
+          </Typography>
         ) : null}
 
         <Typography variant="caption" color="text.secondary">
