@@ -12,11 +12,11 @@ import PageContainer from '@/components/layout/PageContainer';
 import PageHeader from '@/components/layout/PageHeader';
 import ContentCard from '@/components/layout/ContentCard';
 import MarkdownEditor from '@/components/markdown/MarkdownEditor';
+import SiteTokenGuide from '@/components/markdown/SiteTokenGuide';
 import QueryState from '@/components/feedback/QueryState';
 import { useLegalDocument, useUpdateLegalDocument } from '@/hooks/useSiteContent';
 import { errorMessage } from '@/lib/api/errorMessage';
 import { formatDateTime } from '@/lib/format';
-import { SITE_TOKENS } from '@/lib/siteTokens';
 import { toast } from '@/store/useToastStore';
 import type { LegalDocument, LegalSlug } from '@/lib/schemas/legal.schema';
 
@@ -85,18 +85,6 @@ function LegalEditor({ document: doc }: { document: LegalDocument }) {
         helperText="Koristite alatnu traku iznad za naslove, podebljano, liste i linkove. Tekst se čuva u Markdown formatu."
       />
 
-      {/*
-        The placeholders are filled in by <MarkdownContent> from brand/config.ts
-        (see src/lib/siteTokens.ts). Listing them here is what lets an admin
-        keep using them rather than typing the facts out by hand.
-      */}
-      <Typography variant="caption" color="text.secondary">
-        Oznake u vitičastim zagradama zamjenjuju se podacima platforme pri prikazu:{' '}
-        {Object.entries(SITE_TOKENS)
-          .map(([key, value]) => `{{${key}}} → ${value || '(prazno)'}`)
-          .join(' · ')}
-      </Typography>
-
       <Stack
         direction="row"
         spacing={2}
@@ -119,6 +107,10 @@ function LegalEditor({ document: doc }: { document: LegalDocument }) {
           </Button>
         </Stack>
       </Stack>
+
+      {/* Below the save row, so the button stays next to the text it saves.
+          The {{placeholder}} reference — see <SiteTokenGuide> for why it is a table. */}
+      <SiteTokenGuide />
     </Stack>
   );
 }

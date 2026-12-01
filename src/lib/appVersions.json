@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-01T11:07:23.368Z",
+  "updatedAt": "2026-12-01T11:07:23.894Z",
   "sections": {
     "database": {
       "label": "Baza podataka",
@@ -122,8 +122,8 @@
       "label": "Postavke",
       "description": "Pravni dokumenti, newsletter, izgled i korisničke postavke",
       "frontend": {
-        "version": "1.4.4",
-        "updatedAt": "2026-12-01T10:55:33.123Z"
+        "version": "1.4.5",
+        "updatedAt": "2026-12-01T11:07:23.894Z"
       },
       "backend": {
         "version": "1.0.3",
@@ -146,8 +146,8 @@
       "label": "Javni sajt",
       "description": "Naslovna, blog, kontakt, SEO i javno zaglavlje",
       "frontend": {
-        "version": "1.27.2",
-        "updatedAt": "2026-12-01T11:07:23.368Z"
+        "version": "1.28.0",
+        "updatedAt": "2026-12-01T11:07:23.894Z"
       },
       "backend": {
         "version": "1.2.2",
@@ -180,6 +180,22 @@
     }
   },
   "history": [
+    {
+      "at": "2026-12-01T11:07:23.894Z",
+      "section": "settings",
+      "layer": "frontend",
+      "from": "1.4.4",
+      "to": "1.4.5",
+      "files": 1
+    },
+    {
+      "at": "2026-12-01T11:07:23.894Z",
+      "section": "public",
+      "layer": "frontend",
+      "from": "1.27.2",
+      "to": "1.28.0",
+      "files": 1
+    },
     {
       "at": "2026-12-01T11:07:23.368Z",
       "section": "core",
@@ -963,22 +979,6 @@
       "from": "1.17.3",
       "to": "1.17.4",
       "files": 4
-    },
-    {
-      "at": "2026-10-19T10:21:20.585Z",
-      "section": "public",
-      "layer": "frontend",
-      "from": "1.23.5",
-      "to": "1.23.6",
-      "files": 2
-    },
-    {
-      "at": "2026-10-19T10:21:20.585Z",
-      "section": "certificates",
-      "layer": "backend",
-      "from": "1.3.2",
-      "to": "1.3.3",
-      "files": 2
     }
   ]
 }
