@@ -12,6 +12,16 @@ import Toolbar from '@mui/material/Toolbar';
 import AppHeader from '@/components/layout/AppHeader';
 import { useAuthStore } from '@/store/useAuthStore';
 
+/** The bar's links; `wideOnly` ones are dropped between `sm` and `md`. */
+const NAV_LINKS = [
+  { label: 'Početna', href: '/', wideOnly: true },
+  { label: 'Obuke', href: '/courses' },
+  { label: 'Kako funkcionira', href: '/#kako-funkcionise', wideOnly: true },
+  { label: 'Blog', href: '/blog', wideOnly: true },
+  { label: 'O nama', href: '/o-nama' },
+  { label: 'Kontakt', href: '/kontakt' },
+];
+
 /**
  * Top bar for the public-facing pages.
  *
@@ -45,36 +55,37 @@ export default function PublicHeader() {
           <Logo />
         </Typography>
 
+        {/*
+          Between `sm` and `md` the bar has no room for every link — six of them
+          beside the logo and both buttons wrapped onto two lines. There it keeps
+          the three a newcomer is likeliest to want; the logo still goes home, and
+          the rest are in the footer. `useFlexGap` so a hidden link leaves no gap.
+        */}
         <Stack
           component="nav"
           aria-label="Glavna navigacija"
           direction="row"
           spacing={2.5}
-          sx={{ ml: 2, display: { xs: 'none', sm: 'flex' } }}
+          useFlexGap
+          sx={{
+            ml: 2,
+            display: { xs: 'none', sm: 'flex' },
+            whiteSpace: 'nowrap',
+            '& .wide-only': { display: { xs: 'none', md: 'inline' } },
+          }}
         >
-          <Link href="/" variant="body2" underline="hover" color="text.secondary">
-            Početna
-          </Link>
-
-          <Link href="/courses" variant="body2" underline="hover" color="text.secondary">
-            Obuke
-          </Link>
-
-          <Link href="/#kako-funkcionise" variant="body2" underline="hover" color="text.secondary">
-            Kako funkcionira
-          </Link>
-
-          <Link href="/blog" variant="body2" underline="hover" color="text.secondary">
-            Blog
-          </Link>
-
-          <Link href="/o-nama" variant="body2" underline="hover" color="text.secondary">
-            O nama
-          </Link>
-
-          <Link href="/kontakt" variant="body2" underline="hover" color="text.secondary">
-            Kontakt
-          </Link>
+          {NAV_LINKS.map((link) => (
+            <Link
+              key={link.href}
+              href={link.href}
+              variant="body2"
+              underline="hover"
+              color="text.secondary"
+              className={link.wideOnly ? 'wide-only' : undefined}
+            >
+              {link.label}
+            </Link>
+          ))}
         </Stack>
 
         <Box sx={{ flex: 1 }} />
