@@ -1,26 +1,35 @@
 import Box from '@mui/material/Box';
 import Link from '@mui/material/Link';
 import Stack from '@mui/material/Stack';
+import Typography from '@mui/material/Typography';
 import AuthBackdrop from '@/components/auth/AuthBackdrop';
+import AuthBrandPanel from '@/components/auth/AuthBrandPanel';
+import Logo from '@/components/layout/Logo';
 
 /**
- * Chrome for the auth pages: one centred card, and deliberately no nav bar.
+ * Chrome for the auth pages: the form on one half, the brand on the other,
+ * and deliberately no nav bar.
  *
  * Signing in is a single-purpose screen — offering links away from it is how
  * you lose someone mid-task — which is exactly why these pages could not share
  * a layout with the marketing side. See the note in `(marketing)/layout.tsx`.
  *
- * The centring lives here rather than in `<AuthCard>` so that a page in this
- * group gets the shell for free, the same way a marketing page gets the header.
- * `AuthCard` is now just the card.
+ * The shell lives here rather than in `<AuthCard>` so that a page in this
+ * group gets it for free, the same way a marketing page gets the header.
+ * `AuthCard` is just the card.
  *
- * ## The background
+ * ## Two halves
  *
- * `<AuthBackdrop>` — a brand-tinted wash with drifting bokeh lights. It
- * replaced two faint radial tints and a grid, which were too quiet to read as
- * anything but an off-white page. The card is frosted glass over it (see
- * `<AuthCard>`), so the lights show through softly instead of stopping dead
- * at its edge.
+ * From `md` up the screen splits evenly: the form column (the card centred on
+ * `<AuthBackdrop>`, a brand-tinted wash with drifting circles) and
+ * `<AuthBrandPanel>` — logo, name and tagline on the brand gradient. The lone
+ * card on a pale page was correct but anonymous; the panel says whose sign-in
+ * this is. Below `md` the panel is dropped and a compact logo sits above the
+ * card instead, so a phone keeps the form above the fold and still shows the
+ * brand.
+ *
+ * `minWidth: 0` on the form column lets the grid track shrink below the
+ * card's intrinsic width rather than overflowing.
  *
  * ## The legal links
  *
@@ -34,41 +43,66 @@ export default function AuthLayout({ children }: { children: React.ReactNode }) 
       sx={{
         minHeight: '100dvh',
         display: 'grid',
-        placeItems: 'center',
-        // Card and legal links packed together in the middle, rather than the
-        // two grid rows splitting the viewport height between them.
-        alignContent: 'center',
-        p: 2,
-        position: 'relative',
+        gridTemplateColumns: { xs: '1fr', md: '1fr 1fr' },
       }}
     >
-      <AuthBackdrop />
-      {/* Above the fixed backdrop. */}
       <Box
-        component="main"
         sx={{
           position: 'relative',
-          zIndex: 1,
-          width: '100%',
+          overflow: 'hidden',
+          minWidth: 0,
+          minHeight: '100dvh',
           display: 'grid',
           placeItems: 'center',
+          // Logo, card and legal links packed together in the middle, rather
+          // than the grid rows splitting the column height between them.
+          alignContent: 'center',
+          p: 2,
         }}
       >
-        {children}
+        <AuthBackdrop />
+
+        {/* Phones only — from `md` the brand panel carries the identity. */}
+        <Typography
+          variant="h5"
+          component="div"
+          sx={{ position: 'relative', zIndex: 1, mb: 2.5, display: { md: 'none' } }}
+        >
+          <Logo />
+        </Typography>
+
+        {/* Above the backdrop. */}
+        <Box
+          component="main"
+          sx={{
+            position: 'relative',
+            zIndex: 1,
+            width: '100%',
+            display: 'grid',
+            placeItems: 'center',
+          }}
+        >
+          {children}
+        </Box>
+
+        <Stack
+          component="footer"
+          direction="row"
+          spacing={2}
+          sx={{ position: 'relative', zIndex: 1, mt: 2, justifyContent: 'center' }}
+        >
+          <Link href="/uvjeti-koristenja" variant="caption" color="text.secondary">
+            Uvjeti korištenja
+          </Link>
+          <Link href="/politika-privatnosti" variant="caption" color="text.secondary">
+            Politika privatnosti
+          </Link>
+        </Stack>
       </Box>
-      <Stack
-        component="footer"
-        direction="row"
-        spacing={2}
-        sx={{ position: 'relative', zIndex: 1, mt: 2, justifyContent: 'center' }}
-      >
-        <Link href="/uvjeti-koristenja" variant="caption" color="text.secondary">
-          Uvjeti korištenja
-        </Link>
-        <Link href="/politika-privatnosti" variant="caption" color="text.secondary">
-          Politika privatnosti
-        </Link>
-      </Stack>
+
+      <Box sx={{ display: { xs: 'none', md: 'block' } }}>
+        <AuthBrandPanel />
+      </Box>
     </Box>
   );
 }

@@ -8,7 +8,7 @@ export const BRAND_ASSETS = {
   /** The size the email header shows `public/email-logo.png` at. */
   emailLogo: { src: '/email-logo.png', width: 29, height: 29 },
   heroImage: '/brand/hero-236dc5e8.jpg',
-  ogImage: { src: '/brand/og-a397b1e6.jpg', width: 1200, height: 630 },
+  ogImage: { src: '/brand/og-794ae122.jpg', width: 1200, height: 630 },
   /** The mark for the certificate PDF, as a base64 PNG. */
   certificateMark: {
     width: 250,

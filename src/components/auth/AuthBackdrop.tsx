@@ -5,24 +5,25 @@ import { keyframes } from '@mui/material/styles';
 
 /**
  * The decorative background behind the auth card: a pale brand wash with
- * soft, slowly drifting squares over it.
+ * soft, slowly drifting circles over it.
  *
- * Squares rather than circular bokeh because the logo is a box — rounded
- * corners at roughly the logo's radius, and a few turned 45° so they echo its
- * top face. Some are filled and slightly out of focus, some are only an
- * outline, so the field has depth without turning into a pattern.
+ * Circles because the logo is a tree of coloured circles. (They were rounded
+ * squares while the logo was a box.) Some are filled and slightly out of
+ * focus, some are only an outline, so the field has depth without turning
+ * into a pattern.
  *
  * CSS only — no image to download, nothing that shifts layout while it
- * arrives. `position: fixed`, so on a page tall enough to scroll (register on
- * a short screen) the shapes stay put instead of stretching with the document.
+ * arrives. `position: absolute` over the form column of the auth layout, not
+ * the viewport: the other half is `<AuthBrandPanel>`, and shapes placed by
+ * viewport percentages would mostly drift behind it.
  *
  * The large **glows** underneath are radial gradients fading to transparent,
  * so they are already soft and need no `filter: blur()` — on an element that
  * size the blur would be the expensive part of every animation frame. The
- * squares are small, so blurring them is cheap.
+ * circles are small, so blurring them is cheap.
  *
  * Colours come from the palette tokens, so a brand change moves them too.
- * Motion is a slow drift for the squares and a slow brighten/dim for the
+ * Motion is a slow drift for the circles and a slow brighten/dim for the
  * glows, and all of it is switched off under `prefers-reduced-motion`.
  */
 
@@ -55,14 +56,14 @@ const GLOWS: Glow[] = [
   { size: '36vmax', top: '-14%', left: '68%', color: PRIMARY, strength: 16 },
 ];
 
-type Square = {
+type Shape = {
   size: number;
   top: string;
   left: string;
   color: string;
   /** Opacity of the colour, 0–100. */
   strength: number;
-  /** `fill` is a soft tile, `outline` a thin frame. */
+  /** `fill` is a soft disc, `outline` a thin ring. */
   kind: 'fill' | 'outline';
   /** Starting rotation, and how far it turns over one drift. */
   rotate: number;
@@ -74,8 +75,8 @@ type Square = {
   seconds: number;
 };
 
-// Kept to the edges of the viewport, so none sits behind the card's text.
-const SQUARES: Square[] = [
+// Kept to the edges of the column, so none sits behind the card's text.
+const SHAPES: Shape[] = [
   {
     size: 180,
     top: '10%',
@@ -223,7 +224,7 @@ export default function AuthBackdrop() {
     <Box
       aria-hidden
       sx={{
-        position: 'fixed',
+        position: 'absolute',
         inset: 0,
         overflow: 'hidden',
         pointerEvents: 'none',
@@ -250,36 +251,34 @@ export default function AuthBackdrop() {
         />
       ))}
 
-      {SQUARES.map((square, i) => (
+      {SHAPES.map((shape, i) => (
         <Box
-          key={`square-${i}`}
+          key={`shape-${i}`}
           style={
             {
-              '--dx': square.dx,
-              '--dy': square.dy,
-              '--r': `${square.rotate}deg`,
-              '--spin': `${square.spin}deg`,
+              '--dx': shape.dx,
+              '--dy': shape.dy,
+              '--r': `${shape.rotate}deg`,
+              '--spin': `${shape.spin}deg`,
             } as React.CSSProperties
           }
           sx={{
             position: 'absolute',
-            top: square.top,
-            left: square.left,
-            width: square.size,
-            height: square.size,
-            // About the logo's corner radius relative to its size.
-            borderRadius: `${Math.round(square.size * 0.22)}px`,
-            ...(square.kind === 'fill'
+            top: shape.top,
+            left: shape.left,
+            width: shape.size,
+            height: shape.size,
+            borderRadius: '50%',
+            ...(shape.kind === 'fill'
               ? {
-                  // Brighter in one corner, the way light catches one side
-                  // of a tile.
-                  backgroundImage: `linear-gradient(135deg, ${tint(square.color, square.strength)}, ${tint(square.color, Math.round(square.strength * 0.4))})`,
+                  // Brighter on one side, the way light catches a sphere.
+                  backgroundImage: `linear-gradient(135deg, ${tint(shape.color, shape.strength)}, ${tint(shape.color, Math.round(shape.strength * 0.4))})`,
                 }
-              : { border: `1.5px solid ${tint(square.color, square.strength)}` }),
-            filter: square.blur ? `blur(${square.blur}px)` : undefined,
-            transform: `rotate(${square.rotate}deg)`,
+              : { border: `1.5px solid ${tint(shape.color, shape.strength)}` }),
+            filter: shape.blur ? `blur(${shape.blur}px)` : undefined,
+            transform: `rotate(${shape.rotate}deg)`,
             willChange: 'transform',
-            animation: `${drift} ${square.seconds}s ease-in-out ${-i * 3}s infinite alternate`,
+            animation: `${drift} ${shape.seconds}s ease-in-out ${-i * 3}s infinite alternate`,
             '@media (prefers-reduced-motion: reduce)': { animation: 'none' },
           }}
         />

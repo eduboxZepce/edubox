@@ -53,9 +53,15 @@ export const BRAND: BrandConfig = {
   tagline: 'online obuke sa certifikatom',
   description: 'Platforma za online obuke s pregledom zadataka i certifikatom po završetku.',
 
+  /*
+   * From the logo: primary is the teal of the mark's circle (and of "box" in
+   * the original artwork), secondary the blue of its roots. The light values
+   * are deepened until white button text clears WCAG AA (5.0:1 and 5.2:1); the
+   * dark-scheme values are the brighter originals, which get dark text.
+   */
   colors: {
-    primary: { light: '#2f5bea', dark: '#6d8dff' },
-    secondary: { light: '#7b3fe4', dark: '#a479ff' },
+    primary: { light: '#0b7d74', dark: '#3ccfc1' },
+    secondary: { light: '#2b6cc4', dark: '#7aa7f0' },
   },
 
   hero: {

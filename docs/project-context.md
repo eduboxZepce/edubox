@@ -1319,8 +1319,8 @@ purchase` shape `assertCourseAccess` exists to prevent — so a teacher clicking
   itself a `var(--…)` reference, so `alpha()` cannot parse it, and `theme.vars` is typed as
   possibly-undefined so a callback needs a non-null assertion to compile. The
   `--mui-palette-*-mainChannel` tokens exist for the alpha case. `secondary` is a stop past
-  100% rather than half the gradient: a band that spends as much width on the purple as on
-  the blue stops reading as this product's colour and starts reading as a stock gradient.
+  100% rather than half the gradient: a band that spends as much width on the secondary as on
+  the primary stops reading as this product's colour and starts reading as a stock gradient.
 
 - **`<Reveal>` is the scroll animation, and it hides nothing.** Same shape as
   `<AnimatedNumber>` — an `IntersectionObserver` that disconnects on the first hit, so
@@ -1519,7 +1519,7 @@ purchase` shape `assertCourseAccess` exists to prevent — so a teacher clicking
   "Pregledaj kurseve" header button that was removed from student pages.
 
 - **The role is shown by colour.** `roleChrome.ts`: admin bars tinted `secondary`
-  (purple), teacher bars `primary` (blue) — the `USER_ROLE` pairing — plus a role chip
+  (blue), teacher bars `primary` (teal) — the `USER_ROLE` pairing — plus a role chip
   beside the logo (`sm`+), and the admin sidebar's brand block carries the same tint so
   it reads as one band. Students get the plain bar: the tint marks the views where a
   click changes what other people see. The old "Admin"/"Predavač" overline in the
@@ -1959,14 +1959,38 @@ course-scoped page, add it there or it is URL-only.
   with the logo on a white tile. Use it for a public page that introduces something; a page
   that holds a form or a document keeps a plain heading, like `/kontakt` and the legal pages.
 
+### The palette is the logo's, and the auth pages are split in two
+
+- **`primary` is the logo's teal, `secondary` the blue of its roots** (they were a generic
+  blue and purple). The light-scheme values are deepened until white button text clears
+  WCAG AA — `#0b7d74` is 5.0:1, `#2b6cc4` 5.2:1, and the teal is also 4.7:1 as link text on
+  the page background; the dark scheme uses the brighter originals, which get dark text
+  through the computed `contrastText`. Change them in `brand/config.ts` and re-run
+  `npm run brand`, which also rewrites the share card and the confirmation email template.
+
+- **Auth pages: form on one half, brand on the other** (`md` and up). `<AuthBrandPanel>`
+  puts the logo on a white tile — never straight on the gradient, where the mark's teal
+  circle would disappear into a teal background — with the name and tagline beneath. It is
+  `position: sticky` at full viewport height so the tall register form scrolls past it.
+  Below `md` it is dropped for a compact `<Logo />` above the card, to keep the form above
+  the fold on a phone. `<AuthBackdrop>` is now `absolute` over the form column rather than
+  `fixed` over the viewport, and its shapes are circles (they were rounded squares while
+  the logo was a box).
+
+- **Screenshots below ~500px are unreliable in headless Chrome**: it enforces a minimum
+  window width and crops the capture, which looks exactly like horizontal overflow. Check
+  a narrow layout at 600px (still below `md`) instead.
+
 ### The footer carries the funding credit (`SITE.credits`)
 
-- "Razvoj platforme: Razvojna agencija Žepče" plus the BizGrow / LER u BiH acknowledgement,
-  above the copyright line on every public page. It is config in `brand/config.ts`, not
-  copy, because it is a fact about this client: another copy of the repo has its own or
-  sets none, which hides the block. The lead-in is "Razvoj platforme:" rather than
-  "razvila/razvio", so the sentence never depends on the configured name's grammatical
-  gender.
+- One sentence — developed by Razvojna agencija Žepče within the BizGrow / LER u BiH
+  programme — above the copyright line on every public page. It is config in
+  `brand/config.ts`, not copy, because it is a fact about this client: another copy of the
+  repo has its own or sets none, which hides it.
+- **A single string, printed as written**, at the project owner's wording. It was briefly
+  two fields (organisation + funding text) with a "Razvoj platforme:" lead-in, but the
+  wanted sentence declines the name ("od strane _Razvojne agencije_ Žepče"), and no field
+  structure can produce a case ending. Don't split it back up.
 
 ### Newsletter (`user_preferences.newsletter_opt_in`)
 
