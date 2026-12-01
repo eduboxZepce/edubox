@@ -347,6 +347,37 @@ async function writeFormatted(path, source) {
   await writeFile(file, await prettier.format(source, { ...options, filepath: file }));
 }
 
+/**
+ * The logo as inline SVG markup for `<AnimatedLogo>` (the landing hero), with
+ * two attributes added to every shape, in document order:
+ *
+ * - `style="--i:N"` — its position, which the CSS turns into a stagger, so the
+ *   mark is built in the order the SVG draws it;
+ * - `pathLength="1"` — normalises every outline to length 1, so one
+ *   `stroke-dasharray: 1` animation draws any stroke on, whatever its real
+ *   length or the viewBox's scale. Harmless on a shape that has no stroke.
+ *
+ * Generic on purpose: no knowledge of *this* logo's shapes, so a new client's
+ * mark animates without code changes. Element order is the only lever, which
+ * is why `brand/logo.svg` lists its shapes bottom-up.
+ */
+let shapeIndex = 0;
+const animatedMarkup = logo.inner
+  .replace(
+    /<(path|circle|ellipse|rect|line|polyline|polygon)\b([^>]*?)(\/?)>/g,
+    (_m, tag, rest, selfClose) => {
+      const i = shapeIndex++;
+      // Merge into an existing style attribute rather than adding a second one.
+      const withStyle = /\bstyle\s*=\s*"/.test(rest)
+        ? rest.replace(/\bstyle\s*=\s*"/, `style="--i:${i};`)
+        : `${rest} style="--i:${i}"`;
+      return `<${tag}${withStyle} pathLength="1"${selfClose}>`;
+    },
+  )
+  .replace(/>\s+</g, '><')
+  .trim();
+const animatedSvg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${logo.viewBox}" ${logo.presentation} aria-hidden="true" focusable="false">${animatedMarkup}</svg>`;
+
 await writeFormatted(
   'src/lib/brand/assets.generated.ts',
   `/**
@@ -360,6 +391,15 @@ export const BRAND_ASSETS = {
   emailLogo: { src: '/email-logo.png', width: ${emailWidth}, height: ${emailHeight} },
   heroImage: '${heroPath}',
   ogImage: { src: '${ogPath}', width: 1200, height: 630 },
+  /**
+   * The mark as inline SVG for \`<AnimatedLogo>\`: every shape carries its
+   * build order (\`--i\`) and \`pathLength="1"\`. Built from \`brand/logo.svg\`,
+   * a file in this repo, so it is trusted markup.
+   */
+  animatedLogo: {
+    shapes: ${shapeIndex},
+    svg: ${JSON.stringify(animatedSvg)},
+  },
   /** The mark for the certificate PDF, as a base64 PNG. */
   certificateMark: {
     width: ${certWidth},

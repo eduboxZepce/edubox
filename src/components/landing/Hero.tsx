@@ -1,12 +1,12 @@
 // components/landing/Hero.tsx
 import Image from 'next/image';
-import CheckRoundedIcon from '@mui/icons-material/CheckRounded';
 import ArrowForwardRoundedIcon from '@mui/icons-material/ArrowForwardRounded';
 import Box from '@mui/material/Box';
 import Button from '@mui/material/Button';
 import Container from '@mui/material/Container';
 import Stack from '@mui/material/Stack';
 import Typography from '@mui/material/Typography';
+import AnimatedLogo from '@/components/brand/AnimatedLogo';
 import Reveal from '@/components/landing/Reveal';
 import { MARKETING_BLEED } from '@/components/layout/marketingGutter';
 import { BRAND_ASSETS } from '@/lib/brand/assets.generated';
@@ -15,36 +15,39 @@ import { SITE } from '@/lib/siteConfig';
 /**
  * Hero section for the landing page — the first thing a visitor sees.
  *
- * The illustration fills the entire hero edge to edge (both where the text sits
- * and beyond it) rather than living in its own grid column, and the copy sits
- * in its own solid panel layered on top, so it stays readable against the photo
- * underneath.
+ * ## The photo carries it
+ *
+ * The copy used to sit in a large white card that, together with a second
+ * panel for the animated logo, covered most of the photograph. Now the photo
+ * fills the hero edge to edge and the copy sits directly on it, as a compact
+ * block on the left: the animated mark, the headline, one sentence, two
+ * buttons. Nothing else — the overline and the row of reassurances were cut,
+ * because every one of those promises is made again further down the page,
+ * and here they cost the picture its space.
+ *
+ * ## Legibility without a card
+ *
+ * White text on a bright photo needs help, and the help is a scrim in the
+ * brand's own dark teal: strong behind the copy, gone well before the middle,
+ * so the right half of the photo is untouched. Below `md` the copy takes the
+ * full width, so the scrim covers it all, weighted to the bottom where the
+ * text sits. Written as `rgb(var(--…Channel) / a)` — the CSS-variable form
+ * `<Section>` explains — so it follows the palette.
+ *
+ * The logo keeps a small white disc: the mark has teal and blue in it and
+ * would sink into a teal scrim without one.
  *
  * ## Why it bleeds
  *
  * `(marketing)/layout.tsx` pads `<main>`, which left the hero as a floating
  * rectangle with a white margin on three sides — the shape of a mistake rather
- * than of a decision. It now cancels that padding on the sides *and* the top,
- * so it runs edge to edge and butts straight up against the app bar. It does
- * this directly instead of through `<Section>` because it is the one section
- * whose surface is a photograph rather than a colour.
- *
- * ## The reassurance row
- *
- * The three ticks under the buttons are the objections a stranger has at the
- * moment they are deciding whether to click: how long they have, what they are
- * committing to, and whether the certificate is worth anything. They restate
- * promises made further down the page, which is the point — nobody scrolls to
- * find out whether to scroll.
+ * than of a decision. It cancels that padding on the sides *and* the top, so
+ * it runs edge to edge and butts straight up against the app bar. It does this
+ * directly instead of through `<Section>` because it is the one section whose
+ * surface is a photograph rather than a colour.
  *
  * Used once, at the top of `(marketing)/page.tsx`.
  */
-const REASSURANCES = [
-  'Trajan pristup materijalima',
-  'Bez fiksnih rokova',
-  'Certifikat s provjerom',
-];
-
 export default function Hero() {
   return (
     <Box
@@ -53,121 +56,110 @@ export default function Hero() {
         mx: MARKETING_BLEED,
         mt: MARKETING_BLEED,
         borderTop: 3,
-        borderBottom: 1,
         borderColor: 'primary.main',
-        borderBottomColor: 'divider',
-        minHeight: { xs: 520, md: 600 },
+        minHeight: { xs: 560, md: 640 },
         display: 'flex',
-        alignItems: 'center',
+        alignItems: { xs: 'flex-end', md: 'center' },
         overflow: 'hidden',
+        color: 'common.white',
       }}
     >
-      {/* Full-width background image, spanning the entire hero. */}
       <Box sx={{ position: 'absolute', inset: 0 }}>
         <Image
           src={BRAND_ASSETS.heroImage}
           alt={SITE.hero.alt}
           fill
+          sizes="100vw"
           style={{ objectFit: 'cover' }}
           priority
         />
       </Box>
 
-      {/*
-       * A scrim, left-heavy. The illustration is pale enough that the panel is
-       * readable without it, but the panel's edge against a busy patch of the
-       * drawing reads as a sticker; fading the photo out underneath the copy
-       * lets the two sit on the same plane. Pointer-events are irrelevant here
-       * (nothing behind it is interactive) but the layering is not — it must be
-       * above the image and below the container.
-       */}
+      {/* The scrim: dark brand teal behind the copy, clear across the right half. */}
       <Box
+        aria-hidden
         sx={{
           position: 'absolute',
           inset: 0,
           backgroundImage: {
-            xs: 'linear-gradient(180deg, rgba(255,255,255,0.72), rgba(255,255,255,0.42))',
-            md: 'linear-gradient(90deg, rgba(255,255,255,0.88) 0%, rgba(255,255,255,0.55) 46%, rgba(255,255,255,0) 72%)',
+            xs: 'linear-gradient(0deg, rgb(var(--mui-palette-primary-darkChannel) / 0.92) 0%, rgb(var(--mui-palette-primary-darkChannel) / 0.7) 55%, rgb(var(--mui-palette-primary-darkChannel) / 0.15) 100%)',
+            md: 'linear-gradient(90deg, rgb(var(--mui-palette-primary-darkChannel) / 0.9) 0%, rgb(var(--mui-palette-primary-darkChannel) / 0.62) 32%, rgb(var(--mui-palette-primary-darkChannel) / 0) 58%)',
           },
         }}
       />
 
-      <Container maxWidth="lg" sx={{ position: 'relative', zIndex: 1, py: { xs: 7, md: 9 } }}>
-        <Reveal distance={18}>
+      <Container maxWidth="lg" sx={{ position: 'relative', zIndex: 1, py: { xs: 6, md: 9 } }}>
+        <Stack spacing={{ xs: 2.5, md: 3 }} sx={{ maxWidth: 540 }}>
           <Box
             sx={{
-              bgcolor: 'background.paper',
-              border: 1,
-              borderColor: 'divider',
-              borderRadius: 3,
-              p: { xs: 3, md: 5 },
-              maxWidth: 660,
-              boxShadow: 8,
+              width: { xs: 96, md: 124 },
+              aspectRatio: '1',
+              borderRadius: '50%',
+              bgcolor: 'common.white',
+              display: 'grid',
+              placeItems: 'center',
+              boxShadow: '0 18px 40px -16px rgba(0, 0, 0, 0.45), 0 0 0 8px rgba(255,255,255,0.16)',
             }}
           >
-            <Stack spacing={3}>
-              <Typography variant="overline" color="primary" sx={{ letterSpacing: 1.2 }}>
-                Online obuke · Certifikat · Povratna informacija predavača
-              </Typography>
+            <AnimatedLogo sx={{ width: '66%', aspectRatio: '1' }} />
+          </Box>
 
+          <Reveal distance={18} delay={150}>
+            <Stack spacing={2}>
               <Typography
                 variant="h1"
-                sx={{ fontSize: { xs: 32, md: 50 }, lineHeight: 1.1, letterSpacing: '-0.025em' }}
+                sx={{
+                  fontSize: { xs: 34, md: 52 },
+                  lineHeight: 1.08,
+                  letterSpacing: '-0.025em',
+                  fontWeight: 700,
+                  textShadow: '0 2px 24px rgba(0,0,0,0.18)',
+                }}
               >
-                Uči svojim tempom.{' '}
-                <Box component="span" sx={{ color: 'primary.main' }}>
-                  Napreduj
-                </Box>{' '}
-                uz stvarnu povratnu informaciju.
+                Uči svojim tempom. Napreduj uz stvarnu povratnu informaciju.
               </Typography>
 
               <Typography
                 variant="h6"
                 component="p"
-                color="text.secondary"
-                sx={{ fontWeight: 400, maxWidth: 520 }}
+                sx={{ fontWeight: 400, opacity: 0.9, maxWidth: 460 }}
               >
-                Registriraj se, odaberi obuku iz naše ponude i prolazi materijale kada tebi
-                odgovara. Zadatke pregleda predavač, a po završetku dobivaš certifikat.
+                Online obuke s pregledom zadataka od predavača i certifikatom na kraju.
               </Typography>
-
-              <Stack direction={{ xs: 'column', sm: 'row' }} spacing={1.5} sx={{ pt: 1 }}>
-                <Button
-                  href="/register"
-                  variant="contained"
-                  size="large"
-                  endIcon={<ArrowForwardRoundedIcon />}
-                >
-                  Registriraj se
-                </Button>
-
-                <Button
-                  href="/courses"
-                  variant="outlined"
-                  size="large"
-                  sx={{ borderColor: 'divider', color: 'text.primary' }}
-                >
-                  Pregledaj obuke
-                </Button>
-              </Stack>
-
-              <Stack
-                direction="row"
-                useFlexGap
-                sx={{ flexWrap: 'wrap', columnGap: 2.5, rowGap: 1, pt: 0.5 }}
-              >
-                {REASSURANCES.map((item) => (
-                  <Stack key={item} direction="row" spacing={0.75} sx={{ alignItems: 'center' }}>
-                    <CheckRoundedIcon sx={{ fontSize: 16, color: 'success.main' }} />
-                    <Typography variant="body2" color="text.secondary">
-                      {item}
-                    </Typography>
-                  </Stack>
-                ))}
-              </Stack>
             </Stack>
-          </Box>
-        </Reveal>
+          </Reveal>
+
+          <Reveal distance={18} delay={300}>
+            <Stack direction={{ xs: 'column', sm: 'row' }} spacing={1.5} sx={{ pt: 0.5 }}>
+              {/* Same pair as the closing banner: one solid ask, one ghost escape hatch. */}
+              <Button
+                href="/register"
+                variant="contained"
+                size="large"
+                endIcon={<ArrowForwardRoundedIcon />}
+                sx={{
+                  bgcolor: 'common.white',
+                  color: 'primary.main',
+                  '&:hover': { bgcolor: 'common.white', filter: 'brightness(0.94)' },
+                }}
+              >
+                Registriraj se
+              </Button>
+              <Button
+                href="/courses"
+                variant="outlined"
+                size="large"
+                sx={{
+                  color: 'inherit',
+                  borderColor: 'rgba(255,255,255,0.6)',
+                  '&:hover': { borderColor: 'common.white', bgcolor: 'rgba(255,255,255,0.12)' },
+                }}
+              >
+                Pregledaj obuke
+              </Button>
+            </Stack>
+          </Reveal>
+        </Stack>
       </Container>
     </Box>
   );

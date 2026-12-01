@@ -4,7 +4,8 @@ import Stack from '@mui/material/Stack';
 import Typography from '@mui/material/Typography';
 import AuthBackdrop from '@/components/auth/AuthBackdrop';
 import AuthBrandPanel from '@/components/auth/AuthBrandPanel';
-import Logo from '@/components/layout/Logo';
+import AnimatedLogo from '@/components/brand/AnimatedLogo';
+import { SITE } from '@/lib/siteConfig';
 
 /**
  * Chrome for the auth pages: the form on one half, the brand on the other,
@@ -24,8 +25,8 @@ import Logo from '@/components/layout/Logo';
  * `<AuthBackdrop>`, a brand-tinted wash with drifting circles) and
  * `<AuthBrandPanel>` — logo, name and tagline on the brand gradient. The lone
  * card on a pale page was correct but anonymous; the panel says whose sign-in
- * this is. Below `md` the panel is dropped and a compact logo sits above the
- * card instead, so a phone keeps the form above the fold and still shows the
+ * this is. Below `md` the panel is dropped and a small animated mark sits above
+ * the card instead, so a phone keeps the form above the fold and still shows the
  * brand.
  *
  * `minWidth: 0` on the form column lets the grid track shrink below the
@@ -62,14 +63,43 @@ export default function AuthLayout({ children }: { children: React.ReactNode }) 
       >
         <AuthBackdrop />
 
-        {/* Phones only — from `md` the brand panel carries the identity. */}
-        <Typography
-          variant="h5"
-          component="div"
-          sx={{ position: 'relative', zIndex: 1, mb: 2.5, display: { md: 'none' } }}
+        {/*
+          Phones only — from `md` the brand panel carries the identity. The same
+          animated mark as the panel, smaller, on a white disc that links home.
+        */}
+        {/* MUI's Link, not `component={NextLink}`: this layout is a Server
+            Component, and that would pass a function across the RSC boundary. */}
+        <Link
+          href="/"
+          underline="none"
+          color="text.primary"
+          aria-label={`${SITE.name} — početna stranica`}
+          sx={{
+            position: 'relative',
+            zIndex: 1,
+            mb: 2.5,
+            display: { xs: 'flex', md: 'none' },
+            alignItems: 'center',
+            gap: 1.25,
+          }}
         >
-          <Logo />
-        </Typography>
+          <Box
+            sx={{
+              width: 56,
+              aspectRatio: '1',
+              borderRadius: '50%',
+              bgcolor: 'common.white',
+              display: 'grid',
+              placeItems: 'center',
+              boxShadow: '0 10px 24px -12px rgb(20 30 70 / 0.35)',
+            }}
+          >
+            <AnimatedLogo sx={{ width: '68%', aspectRatio: '1' }} />
+          </Box>
+          <Typography variant="h5" component="span">
+            {SITE.shortName}
+          </Typography>
+        </Link>
 
         {/* Above the backdrop. */}
         <Box

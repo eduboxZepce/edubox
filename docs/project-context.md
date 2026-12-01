@@ -1972,14 +1972,43 @@ course-scoped page, add it there or it is URL-only.
   puts the logo on a white tile — never straight on the gradient, where the mark's teal
   circle would disappear into a teal background — with the name and tagline beneath. It is
   `position: sticky` at full viewport height so the tall register form scrolls past it.
-  Below `md` it is dropped for a compact `<Logo />` above the card, to keep the form above
-  the fold on a phone. `<AuthBackdrop>` is now `absolute` over the form column rather than
+  Below `md` it is dropped for a small animated mark above the card, to keep the form
+  above the fold on a phone. Both use `<AnimatedLogo>` (below). `<AuthBackdrop>` is now `absolute` over the form column rather than
   `fixed` over the viewport, and its shapes are circles (they were rounded squares while
   the logo was a box).
 
 - **Screenshots below ~500px are unreliable in headless Chrome**: it enforces a minimum
   window width and crops the capture, which looks exactly like horizontal overflow. Check
   a narrow layout at 600px (still below `md`) instead.
+
+### The logo builds itself (`<AnimatedLogo>`), and the hero is the photo
+
+- **The animation knows nothing about the tree.** `npm run brand` emits the logo as
+  inline SVG (`BRAND_ASSETS.animatedLogo`) with `style="--i:N"` and `pathLength="1"` on
+  every shape, in document order. CSS then acts per _kind_ of shape, staggered by `--i`:
+  stroked shapes draw on (`stroke-dasharray: 1` animating its offset — `pathLength`
+  normalises every outline, so one rule fits any length), circles pop from their centre,
+  other filled shapes grow from their base, and afterwards circles bob on offset phases.
+  A new client's logo animates with no code change; **element order is the only lever**,
+  which is why `brand/logo.svg` lists roots → trunk → branches → circles.
+
+- Pure CSS, so it plays from the server HTML before hydration; only transform, opacity
+  and dash offset animate, and `prefers-reduced-motion` shows the finished mark. The markup
+  is injected with `dangerouslySetInnerHTML` — acceptable only because it is generated from
+  a file in the repo, never from user input. Used on the landing hero, the auth brand panel
+  and the auth pages' phone header.
+
+- **The hero is no longer a card on a photo.** A large white panel (and, briefly, a second
+  disc for the logo) covered most of the picture. The copy now sits directly on the photo —
+  animated mark on a small white disc, headline, one sentence, two buttons — over a scrim
+  in the brand's dark teal (`--mui-palette-primary-darkChannel`) that is gone before the
+  middle, so the right half of the photo is untouched. The overline and the three
+  reassurance ticks were cut; every one of those promises is repeated further down the page.
+  The buttons are the closing banner's pair (solid white ask, ghost escape hatch).
+
+- **The public bar drops three links between `sm` and `md`** (Početna, Kako funkcionira,
+  Blog — `wideOnly` in `NAV_LINKS`). With "O nama" added, six links plus both buttons
+  wrapped onto two lines at 600px. The logo still goes home and all three are in the footer.
 
 ### The footer carries the funding credit (`SITE.credits`)
 

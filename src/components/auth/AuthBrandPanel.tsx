@@ -1,13 +1,13 @@
-import Image from 'next/image';
 import Link from 'next/link';
 import Box from '@mui/material/Box';
 import Stack from '@mui/material/Stack';
 import Typography from '@mui/material/Typography';
-import { BRAND_ASSETS } from '@/lib/brand/assets.generated';
+import AnimatedLogo from '@/components/brand/AnimatedLogo';
 import { SITE } from '@/lib/siteConfig';
 
 /**
- * The brand half of the auth pages: the logo on a white tile, the name and the
+ * The brand half of the auth pages: the animated logo (`<AnimatedLogo>`, the
+ * same build-up as the landing hero) on a white tile, the name and the
  * tagline, on the brand gradient.
  *
  * The auth pages used to be a lone card on a pale backdrop — correct, but they
@@ -29,7 +29,8 @@ import { SITE } from '@/lib/siteConfig';
  * on a white tile rather than straight on the gradient: one of its circles is
  * the primary teal, and would vanish against a teal background.
  *
- * A Server Component — it is static markup.
+ * A Server Component; `<AnimatedLogo>` inside it is the only client part, and
+ * even that animates in CSS, from the server HTML.
  */
 export default function AuthBrandPanel() {
   return (
@@ -104,15 +105,8 @@ export default function AuthBrandPanel() {
               '@media (prefers-reduced-motion: reduce)': { transition: 'none' },
             }}
           >
-            <Image
-              src={BRAND_ASSETS.logo.src}
-              alt=""
-              width={BRAND_ASSETS.logo.width}
-              height={BRAND_ASSETS.logo.height}
-              unoptimized
-              priority
-              style={{ width: '100%', height: '100%', objectFit: 'contain' }}
-            />
+            {/* The same build-up as the landing hero, so the two read as one brand. */}
+            <AnimatedLogo sx={{ width: '100%', height: '100%' }} />
           </Box>
         </Link>
 
