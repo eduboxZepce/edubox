@@ -13,8 +13,8 @@
  *   brand/hero.jpg    ← the landing page photo, landscape, ≥ 1600 px wide
  *   brand/og-image.jpg  (optional) a designed 1200×630 share image; without it
  *                       one is generated from the logo, name and colours
- *   brand/credits.png   (optional) the funded programme's emblem, beside
- *                       `credits` in the footer — transparent PNG
+ *   brand/credits/      (optional) logos beside `credits` in the footer —
+ *                       transparent PNGs, shown in file-name order
  *
  * After changing the logo, the photo, the name, the tagline or the colours, run
  *

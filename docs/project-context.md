@@ -2033,11 +2033,12 @@ course-scoped page, add it there or it is URL-only.
   programme — above the copyright line on every public page. It is config in
   `brand/config.ts`, not copy, because it is a fact about this client: another copy of the
   repo has its own or sets none, which hides it.
-- **The programme's emblem sits beside it** (`brand/credits.png` →
-  `BRAND_ASSETS.creditsImage`, optional, `null` hides it). It is the BizGrow swirl cut out of
-  the programme's poster, with only the paper _outside_ the swirl made transparent (a flood
+- **Two logos sit beside it, in the sentence's order**: Razvojna agencija Žepče, then
+  BizGrow (`brand/credits/1-raz.png`, `2-bizgrow.png` → `BRAND_ASSETS.creditsImages`,
+  file-name order; an empty folder hides them). One shared display height, 72 px. The
+  BizGrow one is the swirl cut out of the programme's poster, with only the paper _outside_ the swirl made transparent (a flood
   fill from the edge) — a plain white-to-alpha pass also hollowed out the white lettering
-  and the central disc. Its `alt` is empty: the sentence beside it names the programme.
+  and the central disc. Their `alt` is empty: the sentence beside them names both.
 - **A single string, printed as written**, at the project owner's wording. It was briefly
   two fields (organisation + funding text) with a "Razvoj platforme:" lead-in, but the
   wanted sentence declines the name ("od strane _Razvojne agencije_ Žepče"), and no field

@@ -16,8 +16,9 @@
  * - `brand/hero.jpg`    — the landing page photo (`.jpeg`, `.png`, `.webp` work too)
  * - `brand/og-image.jpg` — optional; a designed 1200×630 share image. Without
  *                         it, one is generated from the logo, name and colours.
- * - `brand/credits.png` — optional; the funded programme's emblem, shown beside
- *                         `credits` in the footer. Transparent PNG.
+ * - `brand/credits/`    — optional; logos shown beside `credits` in the footer
+ *                         (the developer, the funded programme), as transparent
+ *                         PNGs, in file-name order — so prefix them `1-`, `2-`.
  *
  * ## Outputs (never edit these by hand — they are overwritten)
  *
@@ -30,7 +31,7 @@
  * | `public/email-logo.png`                | every email header (Gmail cannot show SVG)    |
  * | `public/brand/og-<hash>.jpg`           | default share image (`DEFAULT_OG_IMAGE`)      |
  * | `public/brand/hero-<hash>.jpg`         | the landing page hero                         |
- * | `public/brand/credits-<hash>.png`      | footer emblem, if `brand/credits.png` exists  |
+ * | `public/brand/credits-<hash>.png`      | one per logo in `brand/credits/`, for the footer |
  * | `src/lib/brand/assets.generated.ts`    | sizes and paths of the above, certificate mark |
  * | `supabase/templates/confirmation.html` | paste into Supabase → Auth → Email Templates  |
  *
@@ -341,17 +342,23 @@ log(
   `1200×630  ${kb(ogImage)}${existsSync(at('brand/og-image.jpg')) ? ' (designed)' : ''}`,
 );
 
-// The funded programme's emblem for the footer, if this client has one. PNG
-// for its transparency; 240 px high is 2× the largest size the footer shows.
-let creditsImage = null;
-if (existsSync(at('brand/credits.png'))) {
-  const credits = await sharp(await readFile(at('brand/credits.png')))
+// The logos beside the footer credits — the developer, the funded programme —
+// if this client has any. File-name order is display order. PNG for the
+// transparency; 240 px high is well over 2× the size the footer shows them.
+const creditsImages = [];
+const creditsDir = 'brand/credits/';
+const creditsFiles = existsSync(at(creditsDir))
+  ? (await readdir(at(creditsDir))).filter((name) => /\.png$/i.test(name)).sort()
+  : [];
+for (const file of creditsFiles) {
+  const credits = await sharp(await readFile(at(creditsDir + file)))
     .resize({ height: 240, withoutEnlargement: true })
     .png({ compressionLevel: 9 })
     .toBuffer();
   const { width, height } = await sharp(credits).metadata();
-  creditsImage = { src: await writeHashed('credits', credits, 'png'), width, height };
-  log(`public${creditsImage.src}`, `${width}×${height}  ${kb(credits)}`);
+  const image = { src: await writeHashed('credits', credits, 'png'), width, height };
+  creditsImages.push(image);
+  log(`public${image.src}`, `${width}×${height}  ${kb(credits)}  (${file})`);
 }
 
 // Old hashed files are removed, or every logo change would leave its
@@ -429,8 +436,8 @@ export const BRAND_ASSETS = {
   /** The size the email header shows \`public/email-logo.png\` at. */
   emailLogo: { src: '/email-logo.png', width: ${emailWidth}, height: ${emailHeight} },
   heroImage: '${heroPath}',
-  /** The funded programme's emblem beside the footer credits; \`null\` when there is none. */
-  creditsImage: ${creditsImage ? JSON.stringify(creditsImage) : 'null'},
+  /** Logos beside the footer credits, in display order (\`brand/credits/\`); empty when there are none. */
+  creditsImages: ${JSON.stringify(creditsImages)},
   ogImage: { src: '${ogPath}', width: 1200, height: 630 },
   /**
    * The mark as inline SVG for \`<AnimatedLogo>\`: every shape carries its

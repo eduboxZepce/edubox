@@ -31,6 +31,9 @@ const companyLine = [
   .filter(Boolean)
   .join(' · ');
 
+/** Display height of the logos beside the credits sentence. */
+const CREDITS_LOGO_HEIGHT = 72;
+
 type FooterSection = { title: string; links: { label: string; href: string }[] };
 
 /*
@@ -121,9 +124,9 @@ export default async function PublicFooter() {
          * Who built the platform and under which funded project. From
          * `SITE.credits` rather than written here, because it is a fact about
          * this client — the next copy of the repo has its own or none. The
-         * programme's emblem (`brand/credits.png`, optional) sits beside it;
-         * its alt is empty because the sentence next to it already names the
-         * programme, and a screen reader would otherwise say it twice.
+         * logos of the agency and the programme (`brand/credits/`, optional)
+         * sit beside it; their alt is empty because the sentence next to them
+         * already names both, and a screen reader would otherwise say it twice.
          */}
         {SITE.credits ? (
           <Stack
@@ -131,14 +134,19 @@ export default async function PublicFooter() {
             spacing={{ xs: 1.5, sm: 2.5 }}
             sx={{ mb: 2.5, alignItems: { xs: 'flex-start', sm: 'center' } }}
           >
-            {BRAND_ASSETS.creditsImage ? (
-              <Image
-                src={BRAND_ASSETS.creditsImage.src}
-                width={BRAND_ASSETS.creditsImage.width}
-                height={BRAND_ASSETS.creditsImage.height}
-                alt=""
-                style={{ height: 96, width: 'auto', flexShrink: 0 }}
-              />
+            {BRAND_ASSETS.creditsImages.length > 0 ? (
+              <Stack direction="row" spacing={2.5} sx={{ alignItems: 'center', flexShrink: 0 }}>
+                {BRAND_ASSETS.creditsImages.map((image) => (
+                  <Image
+                    key={image.src}
+                    src={image.src}
+                    width={image.width}
+                    height={image.height}
+                    alt=""
+                    style={{ height: CREDITS_LOGO_HEIGHT, width: 'auto' }}
+                  />
+                ))}
+              </Stack>
             ) : null}
             <Typography variant="body2" color="text.secondary" sx={{ maxWidth: 820 }}>
               {SITE.credits}

@@ -91,12 +91,12 @@ near-black.
 
 ### 2.2 The images
 
-| File                 | What to put there                                                                                                                                                                             |
-| -------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `brand/logo.svg`     | **The mark only — no brand name in it.** The name is always set as text next to it. Any aspect ratio, any colours. Must be SVG; if the client only has a PNG, ask their designer for the SVG. |
-| `brand/hero.jpg`     | The landing page background photo. Landscape, at least 1600 px wide. `.png` or `.webp` also work. The left part sits behind the text panel, so a busy left half is fine but not ideal.        |
-| `brand/og-image.jpg` | **Optional.** A designed 1200×630 share image (what Facebook/LinkedIn/Viber show). Without it, one is generated from the logo, name, tagline and colours.                                     |
-| `brand/credits.png`  | **Optional.** The funded programme's emblem, shown beside `credits` in the footer. Transparent PNG, cropped to the emblem. Without it, the footer shows the sentence alone.                   |
+| File                 | What to put there                                                                                                                                                                                                                                      |
+| -------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `brand/logo.svg`     | **The mark only — no brand name in it.** The name is always set as text next to it. Any aspect ratio, any colours. Must be SVG; if the client only has a PNG, ask their designer for the SVG.                                                          |
+| `brand/hero.jpg`     | The landing page background photo. Landscape, at least 1600 px wide. `.png` or `.webp` also work. The left part sits behind the text panel, so a busy left half is fine but not ideal.                                                                 |
+| `brand/og-image.jpg` | **Optional.** A designed 1200×630 share image (what Facebook/LinkedIn/Viber show). Without it, one is generated from the logo, name, tagline and colours.                                                                                              |
+| `brand/credits/`     | **Optional.** Logos shown beside `credits` in the footer (the developer, the funded programme). Transparent PNGs cropped to the logo, displayed in file-name order — name them `1-….png`, `2-….png`. Without any, the footer shows the sentence alone. |
 
 The logo may also carry **details** that only the animated mark draws (hero, auth pages):
 wrap them in `<g data-detail="">`, place each directly after the shape it sits on, and

@@ -8,8 +8,11 @@ export const BRAND_ASSETS = {
   /** The size the email header shows `public/email-logo.png` at. */
   emailLogo: { src: '/email-logo.png', width: 29, height: 29 },
   heroImage: '/brand/hero-b55013c2.jpg',
-  /** The funded programme's emblem beside the footer credits; `null` when there is none. */
-  creditsImage: { src: '/brand/credits-c5dab8f0.png', width: 210, height: 240 },
+  /** Logos beside the footer credits, in display order (`brand/credits/`); empty when there are none. */
+  creditsImages: [
+    { src: '/brand/credits-10ce0446.png', width: 408, height: 240 },
+    { src: '/brand/credits-c5dab8f0.png', width: 210, height: 240 },
+  ],
   ogImage: { src: '/brand/og-794ae122.jpg', width: 1200, height: 630 },
   /**
    * The mark as inline SVG for `<AnimatedLogo>`: every shape carries its
