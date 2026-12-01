@@ -68,6 +68,10 @@ export default function PublicHeader() {
             Blog
           </Link>
 
+          <Link href="/o-nama" variant="body2" underline="hover" color="text.secondary">
+            O nama
+          </Link>
+
           <Link href="/kontakt" variant="body2" underline="hover" color="text.secondary">
             Kontakt
           </Link>

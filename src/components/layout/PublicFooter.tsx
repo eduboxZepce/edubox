@@ -51,10 +51,9 @@ export default async function PublicFooter() {
       ],
     },
     {
-      // "O nama" (/o-nama) was linked here before the page existed, which put a
-      // link to a 404 on every public page. Add it back together with the page.
       title: 'Platforma',
       links: [
+        { label: 'O nama', href: '/o-nama' },
         { label: 'Blog', href: '/blog' },
         { label: 'Kontakt', href: '/kontakt' },
         { label: 'Provjera certifikata', href: '/provjera-certifikata' },
@@ -115,6 +114,26 @@ export default async function PublicFooter() {
         </Stack>
 
         <Divider sx={{ my: 3 }} />
+
+        {/*
+         * Who built the platform and under which funded project. From
+         * `SITE.credits` rather than written here, because it is a fact about
+         * this client — the next copy of the repo has its own or none.
+         */}
+        {SITE.credits ? (
+          <Stack spacing={0.75} sx={{ mb: 2.5, maxWidth: 820 }}>
+            <Typography variant="body2">
+              {/* "Razvoj platforme:" rather than "razvila/razvio" — the name is
+                  config, so the sentence must not need its grammatical gender. */}
+              Razvoj platforme: <strong>{SITE.credits.developedBy}</strong>
+            </Typography>
+            {SITE.credits.funding ? (
+              <Typography variant="body2" color="text.secondary">
+                {SITE.credits.funding}
+              </Typography>
+            ) : null}
+          </Stack>
+        ) : null}
 
         <Typography variant="caption" color="text.secondary">
           © {new Date().getFullYear()} {SITE.name}. Sva prava zadržana.

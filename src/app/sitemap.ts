@@ -18,6 +18,7 @@ export const revalidate = 3600;
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const pages: MetadataRoute.Sitemap = [
     { url: absoluteUrl('/') },
+    { url: absoluteUrl('/o-nama') },
     { url: absoluteUrl('/kontakt') },
     { url: absoluteUrl('/uvjeti-koristenja') },
     { url: absoluteUrl('/politika-privatnosti') },

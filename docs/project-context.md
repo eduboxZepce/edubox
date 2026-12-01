@@ -1687,7 +1687,17 @@ purchase` shape `assertCourseAccess` exists to prevent — so a teacher clicking
 
 - **Kept on purpose:** `ko`/`niko` (standard Bosnian; `tko` would be Croatian), `tačan`,
   `historija`, `sedmica`, `Sačuvaj`, `nalog` (not `račun`, which also means _invoice_ on
-  the payment screens), and the role label `Student`.
+  the payment screens).
+
+- **A learner is a `polaznik`, never a `student`.** The project owner's call: the platform
+  runs adult training, not university courses. Every form follows — polaznik / polaznika /
+  polazniku / polaznici / polaznike / polaznicima — and it is masculine like `student`, so
+  agreeing words do not change. The role label reads **Polaznik**. Only the copy moved:
+  the role value is still `'student'`, as are `student_id`, `/components/student/` and
+  every other identifier. A sweep must therefore go by line, never by blanket replace —
+  a global one renames the `student:` key in `USER_ROLE` and breaks every role lookup.
+  Notifications already sent and issue threads already in the database keep their old
+  wording, the same as the ekavian ones.
 
 - **Seed people have Bosnian names.** The students are now `lejla@` (Lejla Begović) and
   `emir@` (Emir Hadžić), the admin is Amra Kovačević. The seed still deletes the old
@@ -1921,7 +1931,8 @@ course-scoped page, add it there or it is URL-only.
 
 ### Legal documents live in the database, unlike the blog
 
-- `legal_documents` holds `terms` and `privacy`, edited at `/admin/settings/legal`. A
+- `legal_documents` holds `terms` and `privacy`, edited at `/admin/settings/legal`.
+  Since 0040 it also holds `about`, the text of `/o-nama` — see below. A
   privacy policy changes in response to a lawyer or a regulator, sometimes urgently, and
   needing a deploy to correct one is the wrong trade. (The blog has since followed —
   migration 0035.)
@@ -1930,6 +1941,32 @@ course-scoped page, add it there or it is URL-only.
   — the right amount of friction for a legal text. Empty `content` is a real state and
   renders as "not written yet"; an apparently-complete but blank terms page is worse than an
   honest placeholder, because a visitor would take it as the agreement.
+
+### "O nama" is a third row in `legal_documents` (migration 0040)
+
+- The about page needed exactly what the legal texts have — title, Markdown body, public
+  read, admin-only write, an editor whose preview is the published renderer — so it is the
+  `about` row rather than a table of its own, which would have repeated the schema,
+  policies, grants, route, hook and editor to store the same three columns. The table name
+  is now narrower than its contents; renaming it was not worth touching every caller. The
+  admin screen (URL unchanged, `/admin/settings/legal`) is titled "Sadržaj stranica" and
+  opens on the "O nama" tab.
+
+- 0040 widens the check constraint and fills the starting text (from razepce.com) only
+  where `content = ''`, like 0034, so it never overwrites an admin's edits.
+
+- `/o-nama` opens with `<PageSplash>` — a `brand`-tone band, shorter than the landing hero,
+  with the logo on a white tile. Use it for a public page that introduces something; a page
+  that holds a form or a document keeps a plain heading, like `/kontakt` and the legal pages.
+
+### The footer carries the funding credit (`SITE.credits`)
+
+- "Razvoj platforme: Razvojna agencija Žepče" plus the BizGrow / LER u BiH acknowledgement,
+  above the copyright line on every public page. It is config in `brand/config.ts`, not
+  copy, because it is a fact about this client: another copy of the repo has its own or
+  sets none, which hides the block. The lead-in is "Razvoj platforme:" rather than
+  "razvila/razvio", so the sentence never depends on the configured name's grammatical
+  gender.
 
 ### Newsletter (`user_preferences.newsletter_opt_in`)
 

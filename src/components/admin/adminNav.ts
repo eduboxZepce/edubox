@@ -2,7 +2,7 @@ import type { SvgIconComponent } from '@mui/icons-material';
 import AccountBalanceOutlinedIcon from '@mui/icons-material/AccountBalanceOutlined';
 import ArticleOutlinedIcon from '@mui/icons-material/ArticleOutlined';
 import CategoryOutlinedIcon from '@mui/icons-material/CategoryOutlined';
-import GavelOutlinedIcon from '@mui/icons-material/GavelOutlined';
+import WebOutlinedIcon from '@mui/icons-material/WebOutlined';
 import InfoOutlinedIcon from '@mui/icons-material/InfoOutlined';
 import MarkEmailReadOutlinedIcon from '@mui/icons-material/MarkEmailReadOutlined';
 import DashboardOutlinedIcon from '@mui/icons-material/DashboardOutlined';
@@ -80,7 +80,7 @@ export const ADMIN_NAV: AdminNavSection[] = [
     ],
   },
   {
-    title: 'Studenti',
+    title: 'Polaznici',
     items: [
       {
         label: 'Zahtjevi za kupovinu',
@@ -123,9 +123,9 @@ export const ADMIN_NAV: AdminNavSection[] = [
         roles: ['admin'],
       },
       {
-        label: 'Pravni dokumenti',
+        label: 'Sadržaj stranica',
         href: '/admin/settings/legal',
-        icon: GavelOutlinedIcon,
+        icon: WebOutlinedIcon,
         roles: ['admin'],
       },
       {

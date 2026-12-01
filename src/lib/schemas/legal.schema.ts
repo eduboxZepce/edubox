@@ -1,15 +1,17 @@
 import { z } from '@/lib/openapi/zod';
 
 /**
- * The terms and privacy texts (migration 0030), editable by an admin without a
- * deploy.
+ * The admin-editable site pages: terms and privacy (migration 0030) and the
+ * "O nama" page (0040), all rows of `legal_documents`. The table name predates
+ * the about page; see 0040 for why it gained a non-legal row instead of a
+ * sibling table.
  *
  * Deliberately *not* the blog treatment. The blog is a typed array in the repo
  * because publishing there should be a code review — but a privacy policy
  * changes in response to a lawyer or a regulator, sometimes urgently, and
  * needing a release to correct one is the wrong trade.
  */
-export const legalSlugSchema = z.enum(['terms', 'privacy']).openapi('LegalDocumentSlug');
+export const legalSlugSchema = z.enum(['terms', 'privacy', 'about']).openapi('LegalDocumentSlug');
 
 export const legalDocumentSchema = z
   .object({

@@ -92,4 +92,17 @@ export type BrandConfig = {
    * the `{{company.*}}` placeholders in the legal texts. Empty fields are skipped.
    */
   company: { legalName: string; address: string; idNumber: string };
+
+  /**
+   * Who built the platform and under which funded programme, printed at the
+   * foot of every public page. Donor-funded projects usually *require* this
+   * acknowledgement, so it is config rather than copy: a different client
+   * either has their own or leaves it out (`undefined` hides the block).
+   */
+  credits?: {
+    /** The organisation that developed the platform. */
+    developedBy: string;
+    /** The funding acknowledgement, one or two sentences, printed as given. */
+    funding?: string;
+  };
 };

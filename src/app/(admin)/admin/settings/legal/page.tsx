@@ -21,6 +21,7 @@ import { toast } from '@/store/useToastStore';
 import type { LegalDocument, LegalSlug } from '@/lib/schemas/legal.schema';
 
 const TABS: { slug: LegalSlug; label: string; href: string }[] = [
+  { slug: 'about', label: 'O nama', href: '/o-nama' },
   { slug: 'terms', label: 'Uvjeti korištenja', href: '/uvjeti-koristenja' },
   { slug: 'privacy', label: 'Politika privatnosti', href: '/politika-privatnosti' },
 ];
@@ -61,7 +62,7 @@ function LegalEditor({ document: doc }: { document: LegalDocument }) {
     <Stack spacing={2}>
       {doc.content.trim() === '' ? (
         <Alert severity="warning">
-          Ovaj dokument je prazan i na javnoj stranici se prikazuje kao „još nije objavljen”.
+          Ova stranica je prazna i javno se prikazuje kao „još nije objavljena”.
         </Alert>
       ) : null}
 
@@ -123,7 +124,9 @@ function LegalEditor({ document: doc }: { document: LegalDocument }) {
 }
 
 /**
- * Terms and privacy, editable without a deploy.
+ * The "O nama" page, terms and privacy, editable without a deploy. All three
+ * are rows of `legal_documents`; the URL kept its `legal` name from before the
+ * about page joined them.
  *
  * Deliberately *not* the blog treatment. The blog is a typed array in the repo
  * because publishing there should be a code review — but a privacy policy
@@ -131,7 +134,7 @@ function LegalEditor({ document: doc }: { document: LegalDocument }) {
  * needing a release to correct one is the wrong trade.
  */
 export default function AdminLegalSettingsPage() {
-  const [tab, setTab] = React.useState<LegalSlug>('terms');
+  const [tab, setTab] = React.useState<LegalSlug>('about');
   const document = useLegalDocument(tab);
 
   // Not `maxWidth="form"`: the editor is a split pane, and at form width each
@@ -139,9 +142,9 @@ export default function AdminLegalSettingsPage() {
   return (
     <PageContainer>
       <PageHeader
-        breadcrumbs={[{ label: 'Kontrolna ploča', href: '/admin' }, { label: 'Pravni dokumenti' }]}
-        title="Pravni dokumenti"
-        description="Uvjeti korištenja i politika privatnosti, vidljivi svim posjetiocima."
+        breadcrumbs={[{ label: 'Kontrolna ploča', href: '/admin' }, { label: 'Sadržaj stranica' }]}
+        title="Sadržaj stranica"
+        description="Stranica „O nama”, uvjeti korištenja i politika privatnosti — vidljivi svim posjetiocima."
       />
 
       <ContentCard disablePadding>

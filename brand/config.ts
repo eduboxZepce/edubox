@@ -80,9 +80,9 @@ export const BRAND: BrandConfig = {
    */
   stats: [
     { value: 12, label: 'OBJAVLJENIH OBUKA', live: 'publishedCourses' },
-    { value: 350, label: 'REGISTRIRANIH STUDENATA', live: 'students' },
+    { value: 350, label: 'REGISTRIRANIH POLAZNIKA', live: 'students' },
     { value: REVIEW_HOURS, suffix: 'h', label: 'ROK ZA PREGLED PREDANOG ZADATKA' },
-    { value: 78, suffix: '%', label: 'STUDENATA ZAVRŠI UPISANU OBUKU', live: 'completionRate' },
+    { value: 78, suffix: '%', label: 'POLAZNIKA ZAVRŠI UPISANU OBUKU', live: 'completionRate' },
   ],
 
   /* Fill in the profile URLs once they exist; empty ones are hidden. */
@@ -97,5 +97,12 @@ export const BRAND: BrandConfig = {
     legalName: 'Razvojna agencija Žepče',
     address: 'Ulica Prva bb, 72230 Žepče',
     idNumber: '4218693330009',
+  },
+
+  /* Shown at the foot of every public page (`<PublicFooter>`). */
+  credits: {
+    developedBy: 'Razvojna agencija Žepče',
+    funding:
+      'Platforma je razvijena u okviru projekta „BizGrow – Inkluzivni i održivi rast poduzetništva”, koji se realizira kroz program „Lokalni ekonomski razvoj u Bosni i Hercegovini (LER u BiH)”. Program financira Vlada Švicarske, a provodi ga konzorcij Caritasa Švicarske i NIRAS-a.',
   },
 };

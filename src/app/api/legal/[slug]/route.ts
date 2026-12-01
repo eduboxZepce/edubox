@@ -11,11 +11,11 @@ type Ctx = { params: Promise<{ slug: string }> };
 const COLUMNS = 'slug, title, content, updated_at';
 
 /**
- * One legal document — `terms` or `privacy` (migration 0030).
+ * One site page — `terms`, `privacy` (migration 0030) or `about` (0040).
  *
- * The slug is validated against the same two values as the table's check
+ * The slug is validated against the same values as the table's check
  * constraint, so an unknown one is a 400 here rather than an empty 404 from the
- * database. Both rows are seeded by the migration, so a valid slug always
+ * database. Every row is seeded by a migration, so a valid slug always
  * resolves; `content` may be empty, which the page renders as "not written yet"
  * rather than as a blank document.
  */
