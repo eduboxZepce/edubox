@@ -1,9 +1,4 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" fill="none">
-  <!--
-    Element order is the order the hero animation builds the mark in
-    (<AnimatedLogo>): roots, trunk, branches, then the circles from the top
-    outwards. It does not change how the static logo looks.
-  -->
   <path d="M34 111 Q60 99 86 111" stroke="#3B7DD8" stroke-width="5" stroke-linecap="round"/>
   <path d="M54.5 106 L65.5 106 L63 74 L57 74 Z" fill="#A8733D"/>
   <g stroke="#A8733D" stroke-width="6" stroke-linecap="round" fill="none">

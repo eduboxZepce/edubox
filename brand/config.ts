@@ -13,6 +13,8 @@
  *   brand/hero.jpg    ← the landing page photo, landscape, ≥ 1600 px wide
  *   brand/og-image.jpg  (optional) a designed 1200×630 share image; without it
  *                       one is generated from the logo, name and colours
+ *   brand/credits.png   (optional) the funded programme's emblem, beside
+ *                       `credits` in the footer — transparent PNG
  *
  * After changing the logo, the photo, the name, the tagline or the colours, run
  *
@@ -65,7 +67,7 @@ export const BRAND: BrandConfig = {
   },
 
   hero: {
-    alt: 'Školska klupa s ruksakom, učenici razgovaraju u pozadini',
+    alt: 'Predavač drži obuku grupi polaznika u učionici s CNC mašinama',
   },
 
   contact: {

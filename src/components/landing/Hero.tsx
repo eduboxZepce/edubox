@@ -92,7 +92,8 @@ export default function Hero() {
         <Stack spacing={{ xs: 2.5, md: 3 }} sx={{ maxWidth: 540 }}>
           <Box
             sx={{
-              width: { xs: 96, md: 124 },
+              // Large enough that the icons in the blossoms read (about 20 px circles at md).
+              width: { xs: 108, md: 148 },
               aspectRatio: '1',
               borderRadius: '50%',
               bgcolor: 'common.white',
@@ -101,7 +102,7 @@ export default function Hero() {
               boxShadow: '0 18px 40px -16px rgba(0, 0, 0, 0.45), 0 0 0 8px rgba(255,255,255,0.16)',
             }}
           >
-            <AnimatedLogo sx={{ width: '66%', aspectRatio: '1' }} />
+            <AnimatedLogo sx={{ width: '70%', aspectRatio: '1' }} />
           </Box>
 
           <Reveal distance={18} delay={150}>

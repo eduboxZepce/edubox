@@ -1998,6 +1998,23 @@ course-scoped page, add it there or it is URL-only.
   a file in the repo, never from user input. Used on the landing hero, the auth brand panel
   and the auth pages' phone header.
 
+- **Icons in the blossoms are drawn by the animated mark only** (`<g data-detail>` in
+  `brand/logo.svg`). At header and favicon size an icon inside a 24-unit circle is a
+  smudge, so `npm run brand` strips detail groups from every static output and keeps them
+  in `BRAND_ASSETS.animatedLogo`. A detail group gets one `--i`, one step after its circle,
+  and bobs with the float delay of `--i - 1` — its circle's — so the two move as one.
+  That is why a detail must directly follow its shape. `details={false}` hides them where
+  the animated mark itself is small (the auth pages' phone header). The hero disc grew to
+  148 px at `md` so the icons read there.
+
+- **The hero photo is a real class, chosen for where the scrim falls.** Of two shots
+  supplied, the one used has only a door and a table on its left — the part the scrim
+  covers — so the participants sit in the clear middle and the instructor on the right.
+  The other put the participants under the scrim and left a CNC machine as the subject.
+  The source was a 1200 px phone photo; `brand/hero.jpg` is it cropped (ceiling and
+  foreground monitor), slightly warmed and upscaled to 2100 px. A sharper original of
+  the same shot is the upgrade if one exists.
+
 - **The hero is no longer a card on a photo.** A large white panel (and, briefly, a second
   disc for the logo) covered most of the picture. The copy now sits directly on the photo —
   animated mark on a small white disc, headline, one sentence, two buttons — over a scrim
@@ -2016,6 +2033,11 @@ course-scoped page, add it there or it is URL-only.
   programme — above the copyright line on every public page. It is config in
   `brand/config.ts`, not copy, because it is a fact about this client: another copy of the
   repo has its own or sets none, which hides it.
+- **The programme's emblem sits beside it** (`brand/credits.png` →
+  `BRAND_ASSETS.creditsImage`, optional, `null` hides it). It is the BizGrow swirl cut out of
+  the programme's poster, with only the paper _outside_ the swirl made transparent (a flood
+  fill from the edge) — a plain white-to-alpha pass also hollowed out the white lettering
+  and the central disc. Its `alt` is empty: the sentence beside it names the programme.
 - **A single string, printed as written**, at the project owner's wording. It was briefly
   two fields (organisation + funding text) with a "Razvoj platforme:" lead-in, but the
   wanted sentence declines the name ("od strane _Razvojne agencije_ Žepče"), and no field

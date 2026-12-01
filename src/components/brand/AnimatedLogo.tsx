@@ -25,6 +25,19 @@ import { BRAND_ASSETS } from '@/lib/brand/assets.generated';
  * SVG is the only lever: for the tree that is roots → trunk → branches →
  * blossoms, which is why `brand/logo.svg` lists them bottom-up.
  *
+ * ## Details: drawn here and nowhere else
+ *
+ * A `<g data-detail>` in `brand/logo.svg` — here, the icon inside each
+ * blossom — is stripped from every static copy of the logo (header, favicon,
+ * email, certificate), where it would be a smudge, and kept in this one. The
+ * generator gives the group a single `--i`, one step after the shape it sits
+ * on. It pops in as a unit, then bobs with the float delay of the *previous*
+ * index — its circle's — so icon and circle move as one rather than drifting
+ * apart. That is the whole convention: a detail follows its shape.
+ *
+ * `details={false}` hides them for a small placement (the auth pages' phone
+ * header), where they would be the same smudge the static copies avoid.
+ *
  * ## Rendering and motion
  *
  * Pure CSS: it runs from the server HTML, before hydration, and costs no
@@ -70,14 +83,25 @@ const START_MS = 350;
 /** When the last shape has finished, so the idle motion starts after the build. */
 const BUILT_MS = START_MS + BRAND_ASSETS.animatedLogo.shapes * STEP_MS + 700;
 
-const SHAPE = '& svg [style*="--i"]';
+// Detail groups are excluded from the per-kind rules: they animate as a unit,
+// and a stroke rule on the group would leak `stroke-dasharray` into its
+// children, which lack `pathLength="1"` and would render dashed.
+const SHAPE = '& svg [style*="--i"]:not([data-detail])';
 const STROKED = [
-  '& svg [stroke]:not([stroke="none"])[style*="--i"]',
-  '& svg [stroke]:not([stroke="none"]) [style*="--i"]',
+  '& svg [stroke]:not([stroke="none"])[style*="--i"]:not([data-detail])',
+  '& svg [stroke]:not([stroke="none"]) [style*="--i"]:not([data-detail])',
 ].join(', ');
 const ROUND = '& svg circle[style*="--i"], & svg ellipse[style*="--i"]';
+const DETAIL = '& svg [data-detail][style*="--i"]';
 
-export default function AnimatedLogo({ sx }: { sx?: SxProps<Theme> }) {
+export default function AnimatedLogo({
+  sx,
+  details = true,
+}: {
+  sx?: SxProps<Theme>;
+  /** Draw the `data-detail` artwork. Turn off where the mark is too small to show it. */
+  details?: boolean;
+}) {
   return (
     <Box
       aria-hidden
@@ -108,9 +132,18 @@ export default function AnimatedLogo({ sx }: { sx?: SxProps<Theme> }) {
             animation: `${pop} 620ms cubic-bezier(0.3, 0.7, 0.4, 1) both, ${float} 2.8s ease-in-out infinite alternate`,
             animationDelay: `calc(var(--i) * ${STEP_MS}ms + ${START_MS}ms), calc(${BUILT_MS}ms + var(--i) * 370ms)`,
           },
+          [DETAIL]: details
+            ? {
+                transformBox: 'fill-box',
+                transformOrigin: '50% 50%',
+                // `var(--i) - 1` is the shape it sits on, so the bob is in step with it.
+                animation: `${pop} 520ms cubic-bezier(0.3, 0.7, 0.4, 1) both, ${float} 2.8s ease-in-out infinite alternate`,
+                animationDelay: `calc(var(--i) * ${STEP_MS}ms + ${START_MS}ms), calc(${BUILT_MS}ms + (var(--i) - 1) * 370ms)`,
+              }
+            : { display: 'none' },
 
           '@media (prefers-reduced-motion: reduce)': {
-            [`${SHAPE}, ${STROKED}, ${ROUND}`]: { animation: 'none' },
+            [`${SHAPE}, ${STROKED}, ${ROUND}, ${DETAIL}`]: { animation: 'none' },
           },
         },
         ...(Array.isArray(sx) ? sx : [sx]),

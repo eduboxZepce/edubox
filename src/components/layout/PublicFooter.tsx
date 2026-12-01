@@ -1,9 +1,11 @@
+import Image from 'next/image';
 import Box from '@mui/material/Box';
 import Container from '@mui/material/Container';
 import Divider from '@mui/material/Divider';
 import Link from '@mui/material/Link';
 import Stack from '@mui/material/Stack';
 import Typography from '@mui/material/Typography';
+import { BRAND_ASSETS } from '@/lib/brand/assets.generated';
 import { listFooterCategories } from '@/lib/server/categories';
 import { SITE } from '@/lib/siteConfig';
 import Logo from '@/components/layout/Logo';
@@ -118,12 +120,30 @@ export default async function PublicFooter() {
         {/*
          * Who built the platform and under which funded project. From
          * `SITE.credits` rather than written here, because it is a fact about
-         * this client — the next copy of the repo has its own or none.
+         * this client — the next copy of the repo has its own or none. The
+         * programme's emblem (`brand/credits.png`, optional) sits beside it;
+         * its alt is empty because the sentence next to it already names the
+         * programme, and a screen reader would otherwise say it twice.
          */}
         {SITE.credits ? (
-          <Typography variant="body2" color="text.secondary" sx={{ mb: 2.5, maxWidth: 820 }}>
-            {SITE.credits}
-          </Typography>
+          <Stack
+            direction={{ xs: 'column', sm: 'row' }}
+            spacing={{ xs: 1.5, sm: 2.5 }}
+            sx={{ mb: 2.5, alignItems: { xs: 'flex-start', sm: 'center' } }}
+          >
+            {BRAND_ASSETS.creditsImage ? (
+              <Image
+                src={BRAND_ASSETS.creditsImage.src}
+                width={BRAND_ASSETS.creditsImage.width}
+                height={BRAND_ASSETS.creditsImage.height}
+                alt=""
+                style={{ height: 96, width: 'auto', flexShrink: 0 }}
+              />
+            ) : null}
+            <Typography variant="body2" color="text.secondary" sx={{ maxWidth: 820 }}>
+              {SITE.credits}
+            </Typography>
+          </Stack>
         ) : null}
 
         <Typography variant="caption" color="text.secondary">

@@ -16,6 +16,8 @@
  * - `brand/hero.jpg`    — the landing page photo (`.jpeg`, `.png`, `.webp` work too)
  * - `brand/og-image.jpg` — optional; a designed 1200×630 share image. Without
  *                         it, one is generated from the logo, name and colours.
+ * - `brand/credits.png` — optional; the funded programme's emblem, shown beside
+ *                         `credits` in the footer. Transparent PNG.
  *
  * ## Outputs (never edit these by hand — they are overwritten)
  *
@@ -28,6 +30,7 @@
  * | `public/email-logo.png`                | every email header (Gmail cannot show SVG)    |
  * | `public/brand/og-<hash>.jpg`           | default share image (`DEFAULT_OG_IMAGE`)      |
  * | `public/brand/hero-<hash>.jpg`         | the landing page hero                         |
+ * | `public/brand/credits-<hash>.png`      | footer emblem, if `brand/credits.png` exists  |
  * | `src/lib/brand/assets.generated.ts`    | sizes and paths of the above, certificate mark |
  * | `supabase/templates/confirmation.html` | paste into Supabase → Auth → Email Templates  |
  *
@@ -147,7 +150,20 @@ function parseLogo(source) {
 const logoSource = await readFile(at('brand/logo.svg'), 'utf8').catch(() =>
   fail('brand/logo.svg is missing. Put the logo mark there as an SVG.'),
 );
-const logo = parseLogo(logoSource);
+/**
+ * `<g data-detail>` groups: artwork only the animated mark draws (see the
+ * comment in `brand/logo.svg`). Matched without nesting, which is why a detail
+ * may not contain another `<g>`. Run only on comment-free markup — a comment
+ * that *mentions* the attribute would otherwise open a match.
+ */
+const DETAIL_GROUP = /<g\b[^>]*\bdata-detail\b[^>]*>[\s\S]*?<\/g>/g;
+// The blank lines a removed group or comment leaves are collapsed too, so the
+// static outputs do not change shape just because the logo has details.
+const withoutDetails = (markup) => markup.replace(DETAIL_GROUP, '').replace(/\n\s*\n+/g, '\n');
+
+const fullLogo = parseLogo(logoSource);
+/** The static mark — every output except `<AnimatedLogo>` uses this one. */
+const logo = { ...fullLogo, inner: withoutDetails(fullLogo.inner) };
 const logoRatio = logo.width / logo.height;
 
 /**
@@ -180,8 +196,8 @@ console.log('\nBrand assets from brand/:\n');
 
 // --- Logo, favicon, app icons -------------------------------------------------
 
-await writeFile(at('public/logo.svg'), logoSource);
-log('public/logo.svg', `${logo.width}×${logo.height} (copied)`);
+await writeFile(at('public/logo.svg'), withoutDetails(logoSource.replace(/<!--[\s\S]*?-->/g, '')));
+log('public/logo.svg', `${logo.width}×${logo.height} (copied, details removed)`);
 
 // The favicon fills its square edge to edge: at 16 px every pixel of margin is
 // a pixel of logo lost.
@@ -254,8 +270,8 @@ const brandDir = at('public/brand/');
 await mkdir(brandDir, { recursive: true });
 const written = new Set();
 
-async function writeHashed(prefix, buffer) {
-  const name = `${prefix}-${hash(buffer)}.jpg`;
+async function writeHashed(prefix, buffer, extension = 'jpg') {
+  const name = `${prefix}-${hash(buffer)}.${extension}`;
   await writeFile(new URL(name, brandDir), buffer);
   written.add(name);
   return `/brand/${name}`;
@@ -325,6 +341,19 @@ log(
   `1200×630  ${kb(ogImage)}${existsSync(at('brand/og-image.jpg')) ? ' (designed)' : ''}`,
 );
 
+// The funded programme's emblem for the footer, if this client has one. PNG
+// for its transparency; 240 px high is 2× the largest size the footer shows.
+let creditsImage = null;
+if (existsSync(at('brand/credits.png'))) {
+  const credits = await sharp(await readFile(at('brand/credits.png')))
+    .resize({ height: 240, withoutEnlargement: true })
+    .png({ compressionLevel: 9 })
+    .toBuffer();
+  const { width, height } = await sharp(credits).metadata();
+  creditsImage = { src: await writeHashed('credits', credits, 'png'), width, height };
+  log(`public${creditsImage.src}`, `${width}×${height}  ${kb(credits)}`);
+}
+
 // Old hashed files are removed, or every logo change would leave its
 // predecessors behind in `public/`.
 for (const name of await readdir(brandDir)) {
@@ -349,7 +378,7 @@ async function writeFormatted(path, source) {
 
 /**
  * The logo as inline SVG markup for `<AnimatedLogo>` (the landing hero), with
- * two attributes added to every shape, in document order:
+ * its detail groups, and two attributes added to every shape, in document order:
  *
  * - `style="--i:N"` — its position, which the CSS turns into a stagger, so the
  *   mark is built in the order the SVG draws it;
@@ -357,21 +386,31 @@ async function writeFormatted(path, source) {
  *   `stroke-dasharray: 1` animation draws any stroke on, whatever its real
  *   length or the viewBox's scale. Harmless on a shape that has no stroke.
  *
+ * A `data-detail` group (kept here, stripped everywhere else) takes *one*
+ * index as a whole and its shapes none, so it appears as a unit, one step
+ * after the shape it sits on.
+ *
  * Generic on purpose: no knowledge of *this* logo's shapes, so a new client's
  * mark animates without code changes. Element order is the only lever, which
  * is why `brand/logo.svg` lists its shapes bottom-up.
  */
 let shapeIndex = 0;
-const animatedMarkup = logo.inner
+// Merge into an existing style attribute rather than adding a second one.
+const indexed = (attributes, i) =>
+  /\bstyle\s*=\s*"/.test(attributes)
+    ? attributes.replace(/\bstyle\s*=\s*"/, `style="--i:${i};`)
+    : `${attributes} style="--i:${i}"`;
+const animatedMarkup = fullLogo.inner
   .replace(
-    /<(path|circle|ellipse|rect|line|polyline|polygon)\b([^>]*?)(\/?)>/g,
-    (_m, tag, rest, selfClose) => {
+    new RegExp(
+      `${DETAIL_GROUP.source}|<(path|circle|ellipse|rect|line|polyline|polygon)\\b([^>]*?)(\\/?)>`,
+      'g',
+    ),
+    (match, tag, rest, selfClose) => {
       const i = shapeIndex++;
-      // Merge into an existing style attribute rather than adding a second one.
-      const withStyle = /\bstyle\s*=\s*"/.test(rest)
-        ? rest.replace(/\bstyle\s*=\s*"/, `style="--i:${i};`)
-        : `${rest} style="--i:${i}"`;
-      return `<${tag}${withStyle} pathLength="1"${selfClose}>`;
+      // A detail group: index the group, leave its shapes alone.
+      if (!tag) return match.replace(/^<g\b([^>]*)>/, (_g, attrs) => `<g${indexed(attrs, i)}>`);
+      return `<${tag}${indexed(rest, i)} pathLength="1"${selfClose}>`;
     },
   )
   .replace(/>\s+</g, '><')
@@ -390,10 +429,13 @@ export const BRAND_ASSETS = {
   /** The size the email header shows \`public/email-logo.png\` at. */
   emailLogo: { src: '/email-logo.png', width: ${emailWidth}, height: ${emailHeight} },
   heroImage: '${heroPath}',
+  /** The funded programme's emblem beside the footer credits; \`null\` when there is none. */
+  creditsImage: ${creditsImage ? JSON.stringify(creditsImage) : 'null'},
   ogImage: { src: '${ogPath}', width: 1200, height: 630 },
   /**
    * The mark as inline SVG for \`<AnimatedLogo>\`: every shape carries its
-   * build order (\`--i\`) and \`pathLength="1"\`. Built from \`brand/logo.svg\`,
+   * build order (\`--i\`) and \`pathLength="1"\`, and the \`data-detail\`
+   * groups every static copy leaves out are kept. Built from \`brand/logo.svg\`,
    * a file in this repo, so it is trusted markup.
    */
   animatedLogo: {

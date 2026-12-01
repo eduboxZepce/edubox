@@ -94,7 +94,8 @@ export default function AuthLayout({ children }: { children: React.ReactNode }) 
               boxShadow: '0 10px 24px -12px rgb(20 30 70 / 0.35)',
             }}
           >
-            <AnimatedLogo sx={{ width: '68%', aspectRatio: '1' }} />
+            {/* 38 px across: too small for the icons in the blossoms. */}
+            <AnimatedLogo details={false} sx={{ width: '68%', aspectRatio: '1' }} />
           </Box>
           <Typography variant="h5" component="span">
             {SITE.shortName}

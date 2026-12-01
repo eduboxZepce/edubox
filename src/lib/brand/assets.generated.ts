@@ -7,16 +7,19 @@ export const BRAND_ASSETS = {
   logo: { src: '/logo.svg', width: 120, height: 120 },
   /** The size the email header shows `public/email-logo.png` at. */
   emailLogo: { src: '/email-logo.png', width: 29, height: 29 },
-  heroImage: '/brand/hero-236dc5e8.jpg',
+  heroImage: '/brand/hero-b55013c2.jpg',
+  /** The funded programme's emblem beside the footer credits; `null` when there is none. */
+  creditsImage: { src: '/brand/credits-c5dab8f0.png', width: 210, height: 240 },
   ogImage: { src: '/brand/og-794ae122.jpg', width: 1200, height: 630 },
   /**
    * The mark as inline SVG for `<AnimatedLogo>`: every shape carries its
-   * build order (`--i`) and `pathLength="1"`. Built from `brand/logo.svg`,
+   * build order (`--i`) and `pathLength="1"`, and the `data-detail`
+   * groups every static copy leaves out are kept. Built from `brand/logo.svg`,
    * a file in this repo, so it is trusted markup.
    */
   animatedLogo: {
-    shapes: 12,
-    svg: '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" fill="none" aria-hidden="true" focusable="false"><path d="M34 111 Q60 99 86 111" stroke="#3B7DD8" stroke-width="5" stroke-linecap="round" style="--i:0" pathLength="1"/><path d="M54.5 106 L65.5 106 L63 74 L57 74 Z" fill="#A8733D" style="--i:1" pathLength="1"/><g stroke="#A8733D" stroke-width="6" stroke-linecap="round" fill="none"><path d="M60 104 L60 22" style="--i:2" pathLength="1"/><path d="M60 68 C 53 58, 44 46, 38 32" style="--i:3" pathLength="1"/><path d="M60 68 C 67 58, 76 46, 82 32" style="--i:4" pathLength="1"/><path d="M60 78 C 49 70, 34 66, 22 56" style="--i:5" pathLength="1"/><path d="M60 78 C 71 70, 86 66, 98 56" style="--i:6" pathLength="1"/></g><circle cx="60" cy="16" r="12" fill="#F5B83D" style="--i:7" pathLength="1"/><circle cx="36" cy="26" r="12" fill="#2EC4B6" style="--i:8" pathLength="1"/><circle cx="84" cy="26" r="12" fill="#FF7A5C" style="--i:9" pathLength="1"/><circle cx="17" cy="52" r="12" fill="#6FD08C" style="--i:10" pathLength="1"/><circle cx="103" cy="52" r="12" fill="#A98BFF" style="--i:11" pathLength="1"/></svg>',
+    shapes: 17,
+    svg: '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" fill="none" aria-hidden="true" focusable="false"><path d="M34 111 Q60 99 86 111" stroke="#3B7DD8" stroke-width="5" stroke-linecap="round" style="--i:0" pathLength="1"/><path d="M54.5 106 L65.5 106 L63 74 L57 74 Z" fill="#A8733D" style="--i:1" pathLength="1"/><g stroke="#A8733D" stroke-width="6" stroke-linecap="round" fill="none"><path d="M60 104 L60 22" style="--i:2" pathLength="1"/><path d="M60 68 C 53 58, 44 46, 38 32" style="--i:3" pathLength="1"/><path d="M60 68 C 67 58, 76 46, 82 32" style="--i:4" pathLength="1"/><path d="M60 78 C 49 70, 34 66, 22 56" style="--i:5" pathLength="1"/><path d="M60 78 C 71 70, 86 66, 98 56" style="--i:6" pathLength="1"/></g><circle cx="60" cy="16" r="12" fill="#F5B83D" style="--i:7" pathLength="1"/><g data-detail="" style="--i:8"><path d="M60 9.6 C60.9 14.2 61.8 15.1 66.4 16 C61.8 16.9 60.9 17.8 60 22.4 C59.1 17.8 58.2 16.9 53.6 16 C58.2 15.1 59.1 14.2 60 9.6 Z" fill="#16263A"/></g><circle cx="36" cy="26" r="12" fill="#2EC4B6" style="--i:9" pathLength="1"/><g data-detail="" style="--i:10"><path d="M36 20.2 L41.1 23.1 L41.1 28.9 L36 31.8 L30.9 28.9 L30.9 23.1 Z M30.9 23.1 L36 26 L41.1 23.1 M36 26 L36 31.8" stroke="#16263A" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round"/></g><circle cx="84" cy="26" r="12" fill="#FF7A5C" style="--i:11" pathLength="1"/><g data-detail="" style="--i:12"><path d="M84 19.6 V21.4 M84 30.6 V32.4 M77.6 26 H79.4 M88.6 26 H90.4 M79.5 21.5 L80.7 22.7 M87.3 29.3 L88.5 30.5 M88.5 21.5 L87.3 22.7 M80.7 29.3 L79.5 30.5" stroke="#16263A" stroke-width="2" stroke-linecap="round"/><circle cx="84" cy="26" r="3.6" stroke="#16263A" stroke-width="1.6"/><circle cx="84" cy="26" r="1.2" fill="#16263A"/></g><circle cx="17" cy="52" r="12" fill="#6FD08C" style="--i:13" pathLength="1"/><g data-detail="" style="--i:14"><rect x="12.4" y="45.6" width="9.2" height="2" rx="0.7" fill="#16263A"/><rect x="12.4" y="56.4" width="9.2" height="2" rx="0.7" fill="#16263A"/><rect x="14" y="47.2" width="6" height="9.6" fill="#16263A"/><path d="M14 49.6 H20 M14 51.6 H20 M14 53.6 H20 M14 55.6 H20" stroke="#6FD08C" stroke-width="0.7"/></g><circle cx="103" cy="52" r="12" fill="#A98BFF" style="--i:15" pathLength="1"/><g data-detail="" style="--i:16"><rect x="97.6" y="46.9" width="6.4" height="2.6" rx="1.3" fill="#16263A"/><rect x="100.2" y="50.7" width="7.8" height="2.6" rx="1.3" fill="#16263A"/><rect x="102.6" y="54.5" width="5.4" height="2.6" rx="1.3" fill="#16263A"/></g></svg>',
   },
   /** The mark for the certificate PDF, as a base64 PNG. */
   certificateMark: {
