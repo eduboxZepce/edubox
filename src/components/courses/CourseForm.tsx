@@ -68,7 +68,7 @@ export default function CourseForm({
 
   return (
     <Form form={form} onSubmit={onSubmit} pendingLabel={pendingLabel}>
-      <ContentCard title="Osnovni podaci" description="Naziv i opis koje studenti vide na obuci.">
+      <ContentCard title="Osnovni podaci" description="Naziv i opis koje polaznici vide na obuci.">
         <Stack spacing={2}>
           <FormTextField
             name="name"
@@ -79,7 +79,7 @@ export default function CourseForm({
           <FormTextField
             name="description"
             label="Opis"
-            placeholder="Što student uči na ovoj obuci i kome je namijenjena."
+            placeholder="Što polaznik uči na ovoj obuci i kome je namijenjena."
             helperText="Prikazuje se na stranici obuke. Nije obavezan, ali pomaže pri odluci o kupovini."
             multiline
             rows={5}

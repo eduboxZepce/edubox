@@ -116,7 +116,7 @@ export default function AdminCertificatesPage() {
             ) : (
               <EmptyState
                 title="Još nema izdanih certifikata"
-                description="Certifikat se izdaje automatski kada student završi sve module obuke."
+                description="Certifikat se izdaje automatski kada polaznik završi sve module obuke."
               />
             )
           }
@@ -139,7 +139,7 @@ export default function AdminCertificatesPage() {
                   },
                   {
                     id: 'student',
-                    header: 'Student',
+                    header: 'Polaznik',
                     cell: (row) => (
                       <Stack spacing={0.25}>
                         <Typography variant="body2">

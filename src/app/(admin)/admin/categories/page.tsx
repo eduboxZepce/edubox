@@ -79,7 +79,7 @@ export default function AdminCategoriesPage() {
             ) : (
               <EmptyState
                 title="Još nema kategorija"
-                description="Kategorije grupiraju obuke i pomažu studentima da se snađu u katalogu."
+                description="Kategorije grupiraju obuke i pomažu polaznicima da se snađu u katalogu."
                 action={
                   <Button
                     variant="contained"

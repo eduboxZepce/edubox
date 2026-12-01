@@ -28,7 +28,7 @@ export type DetailItem = {
  *
  *   <DetailList
  *     items={[
- *       { label: 'Student', value: purchase.profiles?.full_name ?? '—' },
+ *       { label: 'Polaznik', value: purchase.profiles?.full_name ?? '—' },
  *       { label: 'Cijena', value: formatPrice(purchase.price) },
  *     ]}
  *   />

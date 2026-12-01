@@ -66,13 +66,13 @@ export default function AdminCertificateDetailPage(props: PageProps<'/admin/cert
                 <Alert severity="success" icon={<LocalShippingOutlinedIcon fontSize="inherit" />}>
                   <AlertTitle>Štampani certifikat je poslan</AlertTitle>
                   Poslano {formatDateTime(row.delivered_at)}
-                  {row.deliverer ? ` — označio/la ${row.deliverer.full_name}` : ''}. Student je
+                  {row.deliverer ? ` — označio/la ${row.deliverer.full_name}` : ''}. Polaznik je
                   obaviješten.
                 </Alert>
               ) : (
                 <ContentCard
                   title="Zahtjev za štampani certifikat"
-                  description="Student je zatražio da mu se certifikat pošalje poštom. Označite kada je pošiljka predana."
+                  description="Polaznik je zatražio da mu se certifikat pošalje poštom. Označite kada je pošiljka predana."
                 >
                   <CertificateDeliveryActions certificate={row} size="medium" />
                 </ContentCard>
@@ -81,7 +81,7 @@ export default function AdminCertificateDetailPage(props: PageProps<'/admin/cert
 
             <Grid container spacing={3}>
               <Grid size={{ xs: 12, md: 6 }}>
-                <ContentCard title="Student">
+                <ContentCard title="Polaznik">
                   <DetailList
                     items={[
                       {

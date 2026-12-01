@@ -126,7 +126,7 @@ export default function ModuleMaterials({
   return (
     <ContentCard
       title="Materijali"
-      description="PDF materijali uz ovaj modul. Studenti ih pregledaju, ne preuzimaju."
+      description="PDF materijali uz ovaj modul. Polaznici ih pregledaju, ne preuzimaju."
       disablePadding
     >
       {isUploading ? <LinearProgress /> : null}
@@ -186,7 +186,7 @@ export default function ModuleMaterials({
         </Button>
 
         <Typography variant="caption" color="text.secondary">
-          Samo PDF, najviše {formatBytes(MAX_MODULE_FILE_BYTES)} po datoteci. Studenti materijale
+          Samo PDF, najviše {formatBytes(MAX_MODULE_FILE_BYTES)} po datoteci. Polaznici materijale
           pregledaju u aplikaciji. Iz PowerPointa izvezite PDF s opcijom „Minimalna veličina”
           (objavljivanje na mreži) — prostor za pohranu je ograničen.
         </Typography>
@@ -210,7 +210,7 @@ export default function ModuleMaterials({
         title="Obrisati materijal?"
         description={
           <>
-            Datoteka <strong>{deleting?.file_name ?? ''}</strong> bit će trajno obrisana i studenti
+            Datoteka <strong>{deleting?.file_name ?? ''}</strong> bit će trajno obrisana i polaznici
             je više neće moći preuzeti.
           </>
         }

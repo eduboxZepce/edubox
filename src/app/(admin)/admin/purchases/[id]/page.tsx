@@ -67,15 +67,15 @@ export default function AdminPurchaseDetailPage(props: PageProps<'/admin/purchas
                 </ContentCard>
               ) : row.status === 'denied' ? (
                 <Alert severity="info">
-                  Zahtjev je odbijen. Student može poslati novi zahtjev za istu obuku.
+                  Zahtjev je odbijen. Polaznik može poslati novi zahtjev za istu obuku.
                 </Alert>
               ) : (
                 <ContentCard
                   title="Pristup"
                   description={
                     row.status === 'approved'
-                      ? 'Pristup je odobren. Student može otvarati module ove obuke.'
-                      : 'Pristup je opozvan. Student ne može otvarati module, ali napredak i certifikati su sačuvani.'
+                      ? 'Pristup je odobren. Polaznik može otvarati module ove obuke.'
+                      : 'Pristup je opozvan. Polaznik ne može otvarati module, ali napredak i certifikati su sačuvani.'
                   }
                 >
                   <PurchaseActions purchase={row} size="medium" />
@@ -84,7 +84,7 @@ export default function AdminPurchaseDetailPage(props: PageProps<'/admin/purchas
 
               <Grid container spacing={3}>
                 <Grid size={{ xs: 12, md: 6 }}>
-                  <ContentCard title="Student">
+                  <ContentCard title="Polaznik">
                     <DetailList
                       items={[
                         {

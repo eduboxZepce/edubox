@@ -147,7 +147,7 @@ export default function AdminPurchasesPage(props: PageProps<'/admin/purchases'>)
                   },
                   {
                     id: 'student',
-                    header: 'Student',
+                    header: 'Polaznik',
                     cell: (row) => (
                       <Stack spacing={0.25}>
                         <Typography variant="body2" sx={{ fontWeight: 600 }}>

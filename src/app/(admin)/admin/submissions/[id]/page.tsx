@@ -55,7 +55,7 @@ export default function AdminSubmissionDetailPage(props: PageProps<'/admin/submi
     <PageContainer>
       <QueryState skeleton="detail" query={submission} errorTitle="Predaju nije moguće učitati">
         {(row) => {
-          const studentName = row.profiles?.full_name ?? 'Nepoznat student';
+          const studentName = row.profiles?.full_name ?? 'Nepoznat polaznik';
           const currentModule = row.tasks?.modules;
           const course = currentModule?.courses;
 
@@ -76,19 +76,19 @@ export default function AdminSubmissionDetailPage(props: PageProps<'/admin/submi
               {row.status === 'approved' ? (
                 <Alert severity="success">
                   <AlertTitle>Rješenje je prihvaćeno</AlertTitle>
-                  Zadatak je završen za ovog studenta i prepiska je zatvorena.
+                  Zadatak je završen za ovog polaznika i prepiska je zatvorena.
                 </Alert>
               ) : null}
 
               {row.status === 'needs_revision' ? (
                 <Alert severity="info">
-                  Zatražena je izmjena. Student može odgovoriti u istoj prepisci.
+                  Zatražena je izmjena. Polaznik može odgovoriti u istoj prepisci.
                 </Alert>
               ) : null}
 
               <Grid container spacing={3}>
                 <Grid size={{ xs: 12, md: 6 }}>
-                  <ContentCard title="Student">
+                  <ContentCard title="Polaznik">
                     <DetailList
                       items={[
                         {
@@ -159,7 +159,7 @@ export default function AdminSubmissionDetailPage(props: PageProps<'/admin/submi
 
               <ContentCard
                 title="Što je traženo"
-                description="Tekst zadatka, onakav kakav je student vidio."
+                description="Tekst zadatka, onakav kakav je polaznik vidio."
               >
                 <Typography variant="body1" sx={{ whiteSpace: 'pre-line' }}>
                   {row.tasks?.text ?? '—'}

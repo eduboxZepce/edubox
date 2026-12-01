@@ -42,13 +42,13 @@ export default function TaskForm({
     <Form form={form} onSubmit={onSubmit} pendingLabel={pendingLabel}>
       <ContentCard
         title="Tekst zadatka"
-        description="Što student treba uraditi i što predaje kao rješenje."
+        description="Što polaznik treba uraditi i što predaje kao rješenje."
       >
         <FormTextField
           name="text"
           label="Zadatak"
           placeholder="Napravite jednostavnu HTML stranicu sa naslovom, pasusom i slikom…"
-          helperText="Student ovo vidi na stranici modula. Priloge dodajete ispod."
+          helperText="Polaznik ovo vidi na stranici modula. Priloge dodajete ispod."
           multiline
           rows={10}
           required

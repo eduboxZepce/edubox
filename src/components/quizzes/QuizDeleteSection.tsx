@@ -44,7 +44,7 @@ export default function QuizDeleteSection({ quizId }: { quizId: string }) {
       >
         <Typography variant="body2" color="text.secondary">
           Briše kviz sa svim pitanjima i odgovorima. Modul ostaje, samo više neće imati kviz —
-          studenti ga tada završavaju bez njega.
+          polaznici ga tada završavaju bez njega.
         </Typography>
 
         <Button

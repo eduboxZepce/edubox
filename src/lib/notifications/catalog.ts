@@ -70,7 +70,7 @@ export const NOTIFICATION_CATALOG: Record<NotificationType, NotificationDefiniti
   /* ---- purchases ---- */
   purchase_requested: {
     label: 'Novi zahtjev za kupovinu',
-    description: 'Kada student zatraži pristup obuci i čeka odobrenje.',
+    description: 'Kada polaznik zatraži pristup obuci i čeka odobrenje.',
     // Only admins decide on purchases, so only admins are told. A teacher may
     // read the requests on their own courses but cannot act on them, and a
     // notification you can do nothing about is noise.
@@ -99,7 +99,7 @@ export const NOTIFICATION_CATALOG: Record<NotificationType, NotificationDefiniti
   /* ---- submissions ---- */
   submission_received: {
     label: 'Novo predano rješenje',
-    description: 'Kada student preda rješenje zadatka na obuci koju pregledate.',
+    description: 'Kada polaznik preda rješenje zadatka na obuci koju pregledate.',
     audience: ['admin', 'teacher'],
     group: 'submissions',
   },
@@ -131,7 +131,7 @@ export const NOTIFICATION_CATALOG: Record<NotificationType, NotificationDefiniti
   },
   certificate_delivery_requested: {
     label: 'Zahtjev za slanje certifikata',
-    description: 'Kada student zatraži da mu se štampani certifikat pošalje poštom.',
+    description: 'Kada polaznik zatraži da mu se štampani certifikat pošalje poštom.',
     audience: ['admin'],
     group: 'certificates',
   },

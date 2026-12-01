@@ -112,7 +112,7 @@ export default function AdminCourseModulesPage(props: PageProps<'/admin/courses/
           { label: 'Moduli' },
         ]}
         title="Moduli"
-        description="Redoslijed modula određuje kojim redom ih studenti otključavaju."
+        description="Redoslijed modula određuje kojim redom ih polaznici otključavaju."
         actions={
           <Button
             href={`/admin/courses/${courseId}/modules/new`}

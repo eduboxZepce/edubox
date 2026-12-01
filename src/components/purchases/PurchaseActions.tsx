@@ -46,7 +46,7 @@ export default function PurchaseActions({
   if (purchase.status === 'denied') return null;
 
   const courseName = purchase.courses?.name ?? 'ovu obuku';
-  const studentName = purchase.profiles?.full_name ?? 'Student';
+  const studentName = purchase.profiles?.full_name ?? 'Polaznik';
   const restoring = purchase.status === 'revoked';
 
   async function handleConfirm() {

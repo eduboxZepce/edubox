@@ -47,7 +47,7 @@ const supabase = createClient(env.NEXT_PUBLIC_SUPABASE_URL, env.SUPABASE_SERVICE
 const ISSUE_SUBJECTS = [
   'Ne mogu otvoriti drugi modul',
   'Pogrešno ime na certifikatu',
-  'Da li postoji popust za studente?',
+  'Da li postoji popust za nezaposlene?',
 ];
 
 /** Every seeded account shares this password. Development only. */
@@ -636,12 +636,12 @@ async function seedIssues(users) {
       {
         issue_id: bySubject[ISSUE_SUBJECTS[2]].id,
         sender_id: users.lejla,
-        body: 'Da li imate popust za studente?',
+        body: 'Da li imate popust za nezaposlene?',
       },
       {
         issue_id: bySubject[ISSUE_SUBJECTS[2]].id,
         sender_id: users.admin,
-        body: 'Trenutno nemamo studentski popust, ali planiramo ga za sljedecu sezonu.',
+        body: 'Trenutno nemamo popust za nezaposlene, ali planiramo ga za sljedecu sezonu.',
       },
     ]),
     'insert issue messages',

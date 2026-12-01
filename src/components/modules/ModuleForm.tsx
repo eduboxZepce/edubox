@@ -68,7 +68,7 @@ export default function ModuleForm({
     <Form form={form} onSubmit={onSubmit} pendingLabel={pendingLabel}>
       <ContentCard
         title="Osnovni podaci"
-        description="Naslov i opis modula koje student vidi u listi obuke."
+        description="Naslov i opis modula koje polaznik vidi u listi obuke."
       >
         <Stack spacing={2}>
           <FormTextField
@@ -80,7 +80,7 @@ export default function ModuleForm({
           <FormTextField
             name="description"
             label="Opis"
-            placeholder="Što student uči u ovom modulu."
+            placeholder="Što polaznik uči u ovom modulu."
             multiline
             rows={4}
           />

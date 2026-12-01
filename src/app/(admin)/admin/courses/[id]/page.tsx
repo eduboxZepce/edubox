@@ -187,8 +187,8 @@ export default function AdminCourseOverviewPage(props: PageProps<'/admin/courses
                   ) : null}
 
                   <ContentCard
-                    title="Studenti na obuci"
-                    description={`${data.module_count} ${data.module_count === 1 ? 'modul' : 'modula'} · napredak po studentu`}
+                    title="Polaznici na obuci"
+                    description={`${data.module_count} ${data.module_count === 1 ? 'modul' : 'modula'} · napredak po polazniku`}
                     disablePadding
                   >
                     {data.students.length === 0 ? (
@@ -197,7 +197,7 @@ export default function AdminCourseOverviewPage(props: PageProps<'/admin/courses
                         description={
                           data.requested_count > 0
                             ? 'Postoje zahtjevi koji čekaju odobrenje.'
-                            : 'Kada student dobije pristup, pojavit će se ovdje.'
+                            : 'Kada polaznik dobije pristup, pojavit će se ovdje.'
                         }
                       />
                     ) : (
@@ -208,7 +208,7 @@ export default function AdminCourseOverviewPage(props: PageProps<'/admin/courses
                         columns={[
                           {
                             id: 'student',
-                            header: 'Student',
+                            header: 'Polaznik',
                             cell: (s) => (
                               <Stack spacing={0.25}>
                                 <Typography variant="body2" sx={{ fontWeight: 600 }}>
@@ -234,7 +234,7 @@ export default function AdminCourseOverviewPage(props: PageProps<'/admin/courses
                                   <LinearProgress
                                     variant="determinate"
                                     value={percent}
-                                    aria-label="Napredak studenta"
+                                    aria-label="Napredak polaznika"
                                     sx={{ height: 6, borderRadius: 3 }}
                                   />
                                 </Stack>

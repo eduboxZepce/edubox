@@ -113,7 +113,7 @@ export default function SubmissionReview({
     // The response says what the approval set off, so the reviewer learns it
     // here instead of having to go and check the student's progress.
     if (result.certificate_issued) {
-      toast.success('Rješenje je prihvaćeno. Student je završio obuku i dobio certifikat.');
+      toast.success('Rješenje je prihvaćeno. Polaznik je završio obuku i dobio certifikat.');
     } else if (result.module_completed) {
       toast.success('Rješenje je prihvaćeno. Modul je završen.');
     } else {
@@ -128,7 +128,7 @@ export default function SubmissionReview({
       <Stack spacing={1.5} sx={{ p: 2.5 }}>
         <Typography variant="body2" color="text.secondary">
           Prepiska je zatvorena jer je rješenje prihvaćeno. Nove poruke nisu moguće — ni za
-          studenta, ni za predavača.
+          polaznika, ni za predavača.
         </Typography>
       </Stack>
     );
@@ -157,16 +157,16 @@ export default function SubmissionReview({
         <Alert severity="warning">
           <AlertTitle>Prihvatanje je konačno</AlertTitle>
           Zadatak se označava kao završen, a prepiska se zatvara — nijedna strana više ne može
-          poslati poruku. Ako je studentu potrebna ispravka, izaberite „Traži izmjenu”.
+          poslati poruku. Ako je polazniku potrebna ispravka, izaberite „Traži izmjenu”.
         </Alert>
       ) : null}
 
       <MessageComposer
-        label={decision === 'approved' ? 'Komentar uz prihvatanje' : 'Poruka studentu'}
+        label={decision === 'approved' ? 'Komentar uz prihvatanje' : 'Poruka polazniku'}
         placeholder={
           decision === 'needs_revision'
             ? 'Objasnite što treba ispraviti…'
-            : 'Napišite poruku studentu…'
+            : 'Napišite poruku polazniku…'
         }
         submitLabel={SUBMIT_LABEL[decision]}
         rows={4}
@@ -186,7 +186,7 @@ export default function SubmissionReview({
       <ConfirmDialog
         open={confirming}
         title="Prihvatiti rješenje?"
-        description="Zadatak će biti označen kao završen za ovog studenta, a prepiska se zatvara. Ova radnja se ne može poništiti kroz aplikaciju."
+        description="Zadatak će biti označen kao završen za ovog polaznika, a prepiska se zatvara. Ova radnja se ne može poništiti kroz aplikaciju."
         confirmLabel="Prihvati rješenje"
         severity="primary"
         onCancel={() => settleConfirmation(false)}

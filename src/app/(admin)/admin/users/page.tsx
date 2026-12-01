@@ -53,7 +53,7 @@ export default function AdminUsersPage() {
             allLabel="Sve uloge"
             width={200}
             options={[
-              { value: 'student', label: 'Studenti' },
+              { value: 'student', label: 'Polaznici' },
               { value: 'teacher', label: 'Predavači' },
               { value: 'admin', label: 'Administratori' },
             ]}

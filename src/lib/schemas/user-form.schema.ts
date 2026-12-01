@@ -28,7 +28,7 @@ export type UserFormInput = z.input<typeof userFormSchema>;
 
 /** Role choices for `<FormSelect>`, labelled to match `USER_ROLE` in status.ts. */
 export const USER_ROLE_OPTIONS: { value: UserRole; label: string }[] = [
-  { value: 'student', label: 'Student' },
+  { value: 'student', label: 'Polaznik' },
   { value: 'teacher', label: 'Predavač' },
   { value: 'admin', label: 'Administrator' },
 ];

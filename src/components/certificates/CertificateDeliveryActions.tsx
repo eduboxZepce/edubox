@@ -123,7 +123,7 @@ export default function CertificateDeliveryActions({
       <ConfirmDialog
         open={confirming}
         title="Označiti certifikat kao poslan?"
-        description="Zabilježit ćemo datum slanja i vas kao osobu koja je poslala. Student dobiva obavještenje da je certifikat na putu, pa ovo uradite tek kada je pošiljka stvarno predana."
+        description="Zabilježit ćemo datum slanja i vas kao osobu koja je poslala. Polaznik dobiva obavještenje da je certifikat na putu, pa ovo uradite tek kada je pošiljka stvarno predana."
         confirmLabel="Označi kao poslano"
         severity="primary"
         pending={mark.isPending}

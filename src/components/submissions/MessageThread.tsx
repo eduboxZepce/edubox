@@ -33,7 +33,7 @@ import { formatDateTime } from '@/lib/format';
 export default function MessageThread({
   submissionId,
   studentId,
-  studentName = 'Student',
+  studentName = 'Polaznik',
   reviewerLabel = 'Predavač',
 }: {
   submissionId: string;

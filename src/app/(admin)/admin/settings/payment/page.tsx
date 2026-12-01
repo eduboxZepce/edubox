@@ -60,7 +60,7 @@ function PaymentSettingsForm({ settings }: { settings: PaymentSettings }) {
 
   return (
     <Form form={form} onSubmit={onSubmit}>
-      <ContentCard title="Primalac" description="Ko izdaje račun i kome student uplaćuje.">
+      <ContentCard title="Primalac" description="Ko izdaje račun i kome polaznik uplaćuje.">
         <Stack spacing={2}>
           <FormTextField name="seller_name" label="Naziv primaoca" required />
           <FormTextField name="address" label="Adresa" />
@@ -73,7 +73,7 @@ function PaymentSettingsForm({ settings }: { settings: PaymentSettings }) {
         </Stack>
       </ContentCard>
 
-      <ContentCard title="Račun" description="Podaci koje student unosi u nalog za plaćanje.">
+      <ContentCard title="Račun" description="Podaci koje polaznik unosi u nalog za plaćanje.">
         <Stack spacing={2}>
           <FormTextField name="bank_name" label="Banka" />
           <FormTextField
@@ -92,7 +92,7 @@ function PaymentSettingsForm({ settings }: { settings: PaymentSettings }) {
 
       <ContentCard
         title="Svrha uplate i napomena"
-        description="Tekst koji student vidi uz svoj poziv na broj."
+        description="Tekst koji polaznik vidi uz svoj poziv na broj."
       >
         <Stack spacing={2}>
           <FormTextField
@@ -102,7 +102,7 @@ function PaymentSettingsForm({ settings }: { settings: PaymentSettings }) {
           />
           <FormTextField
             name="note"
-            label="Napomena studentu"
+            label="Napomena polazniku"
             multiline
             rows={3}
             helperText="Opciono — npr. koliko dugo traje obrada uplate."
@@ -127,7 +127,7 @@ export default function AdminPaymentSettingsPage() {
       <PageHeader
         breadcrumbs={[{ label: 'Kontrolna ploča', href: '/admin' }, { label: 'Podaci za uplatu' }]}
         title="Podaci za uplatu"
-        description="Prikazuju se studentu uz poziv na broj kada zatraži pristup obuci."
+        description="Prikazuju se polazniku uz poziv na broj kada zatraži pristup obuci."
       />
 
       <QueryState query={settings} errorTitle="Podatke nije moguće učitati">

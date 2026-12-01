@@ -52,7 +52,7 @@ export default function AdminSubmissionsPage(props: PageProps<'/admin/submission
     <PageContainer>
       <PageHeader
         title="Predani zadaci"
-        description="Pregled rješenja koja su studenti predali i prepiska o njima."
+        description="Pregled rješenja koja su polaznici predali i prepiska o njima."
       />
 
       <ContentCard disablePadding>
@@ -126,7 +126,7 @@ export default function AdminSubmissionsPage(props: PageProps<'/admin/submission
                 columns={[
                   {
                     id: 'student',
-                    header: 'Student',
+                    header: 'Polaznik',
                     cell: (row) => (
                       <Stack spacing={0.25}>
                         <Typography variant="body2" sx={{ fontWeight: 600 }}>

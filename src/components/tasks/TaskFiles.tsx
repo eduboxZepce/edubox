@@ -121,7 +121,7 @@ export default function TaskFiles({
   return (
     <ContentCard
       title="Prilozi uz zadatak"
-      description="Predlošci i datoteke koje student preuzima da bi uradio zadatak."
+      description="Predlošci i datoteke koje polaznik preuzima da bi uradio zadatak."
       disablePadding
     >
       {isUploading ? <LinearProgress /> : null}
@@ -196,7 +196,7 @@ export default function TaskFiles({
         title="Obrisati prilog?"
         description={
           <>
-            Datoteka <strong>{deleting?.file_name ?? ''}</strong> bit će trajno obrisana i studenti
+            Datoteka <strong>{deleting?.file_name ?? ''}</strong> bit će trajno obrisana i polaznici
             je više neće moći preuzeti.
           </>
         }

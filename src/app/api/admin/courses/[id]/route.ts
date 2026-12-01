@@ -82,7 +82,7 @@ export const PATCH = withRoute(async (req, ctx: Ctx) => {
         subject: `Obuka je objavljena — ${updated.name}`,
         heading: 'Vaša obuka je objavljena',
         lines: [
-          `Administrator je objavio obuku „${updated.name}”. Sada je vidljiva u javnom katalogu i studenti mogu tražiti pristup.`,
+          `Administrator je objavio obuku „${updated.name}”. Sada je vidljiva u javnom katalogu i polaznici mogu tražiti pristup.`,
         ],
         action: { label: 'Pogledaj obuku', href: `/courses/${updated.slug}` },
       },

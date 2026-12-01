@@ -48,7 +48,7 @@ export const ISSUE_STATUS: Record<IssueStatus, StatusDisplay> = {
 export const USER_ROLE: Record<UserRole, StatusDisplay> = {
   admin: { label: 'Administrator', color: 'secondary' },
   teacher: { label: 'Predavač', color: 'primary' },
-  student: { label: 'Student', color: 'default' },
+  student: { label: 'Polaznik', color: 'default' },
 };
 
 /*
