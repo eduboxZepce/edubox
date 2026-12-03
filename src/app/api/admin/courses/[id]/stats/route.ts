@@ -28,6 +28,17 @@ type Ctx = { params: Promise<{ id: string }> };
  * who owns this course. Standing rule — a route that reaches for the service
  * role owes the reader an ownership check on the line above.
  *
+ * ## Quiz results
+ *
+ * Every attempt is stored in `quiz_attempts` (migration 0041), which likewise
+ * grants staff nothing, so it is read here on the same terms. Each enrolled
+ * student gets one `quiz_results` entry per module that has a quiz.
+ *
+ * `passed` is "any attempt passed **or** `module_progress.quiz_done`". The
+ * second half covers passes from before 0041, when scores were thrown away:
+ * those students are passed with no attempts and a null `best_score`, and must
+ * never be shown as "has not tried".
+ *
  * ## Counted here rather than in the database
  *
  * A course has a handful of modules and, realistically, tens to hundreds of
@@ -44,16 +55,25 @@ export const GET = withRoute(async (_req, ctx: Ctx) => {
 
   const svc = createServiceRoleClient();
 
-  const modules = unwrapMany(
+  const moduleRows = unwrapMany(
     await svc
       .from('modules')
-      .select('id, title, order')
+      .select('id, title, order, quizzes(passing_score)')
       .eq('course_id', courseId)
       .order('order', { ascending: true }),
   );
+  // `quizzes.module_id` is unique, so PostgREST embeds the quiz as one object
+  // or null. Flattened here because `courseStatsSchema` declares flat fields —
+  // the same reason `flattenAdminQuiz` exists.
+  const modules = moduleRows.map(({ quizzes: quiz, ...m }) => ({
+    ...m,
+    has_quiz: quiz !== null,
+    passing_score: quiz?.passing_score ?? null,
+  }));
   const moduleIds = modules.map((m) => m.id);
+  const quizModules = modules.filter((m) => m.has_quiz);
 
-  const [purchases, progress, certificates, submissions] = await Promise.all([
+  const [purchases, progress, certificates, submissions, attempts] = await Promise.all([
     svc
       .from('purchases')
       .select(
@@ -65,7 +85,7 @@ export const GET = withRoute(async (_req, ctx: Ctx) => {
     // modules needs no special case here.
     svc
       .from('module_progress')
-      .select('student_id, module_id, completed')
+      .select('student_id, module_id, completed, quiz_done')
       .in('module_id', moduleIds),
     svc
       .from('certificates')
@@ -78,11 +98,61 @@ export const GET = withRoute(async (_req, ctx: Ctx) => {
       .select('id, status, tasks!inner(modules!inner(course_id))', { count: 'exact', head: true })
       .eq('tasks.modules.course_id', courseId)
       .eq('status', 'pending'),
+    svc
+      .from('quiz_attempts')
+      .select('module_id, student_id, score, passed, created_at')
+      .in('module_id', moduleIds),
   ]);
 
   const purchaseRows = unwrapMany(purchases);
   const progressRows = unwrapMany(progress);
   const certificateRows = unwrapMany(certificates);
+  const attemptRows = unwrapMany(attempts);
+
+  /** `${student_id}:${module_id}` — one bucket per student per quiz. */
+  const key = (studentId: string, moduleId: string) => `${studentId}:${moduleId}`;
+
+  const quizDone = new Set(
+    progressRows.filter((r) => r.quiz_done).map((r) => key(r.student_id, r.module_id)),
+  );
+
+  type AttemptSummary = {
+    attempts: number;
+    best_score: number;
+    last_attempt_at: string;
+    passed: boolean;
+  };
+  const attemptsByKey = new Map<string, AttemptSummary>();
+  for (const a of attemptRows) {
+    const k = key(a.student_id, a.module_id);
+    const prev = attemptsByKey.get(k);
+    attemptsByKey.set(
+      k,
+      prev
+        ? {
+            attempts: prev.attempts + 1,
+            best_score: Math.max(prev.best_score, a.score),
+            // ISO timestamps from Postgres compare correctly as strings.
+            last_attempt_at:
+              a.created_at > prev.last_attempt_at ? a.created_at : prev.last_attempt_at,
+            passed: prev.passed || a.passed,
+          }
+        : { attempts: 1, best_score: a.score, last_attempt_at: a.created_at, passed: a.passed },
+    );
+  }
+
+  const quizResultsFor = (studentId: string) =>
+    quizModules.map((m) => {
+      const k = key(studentId, m.id);
+      const summary = attemptsByKey.get(k);
+      return {
+        module_id: m.id,
+        attempts: summary?.attempts ?? 0,
+        best_score: summary?.best_score ?? null,
+        last_attempt_at: summary?.last_attempt_at ?? null,
+        passed: Boolean(summary?.passed) || quizDone.has(k),
+      };
+    });
 
   const completedByStudent = new Map<string, number>();
   for (const row of progressRows) {
@@ -109,6 +179,7 @@ export const GET = withRoute(async (_req, ctx: Ctx) => {
         // student has completed — the same rule `maybeIssueCertificate` uses.
         course_completed: modules.length > 0 && completed >= modules.length,
         certificate: certificateByStudent.get(p.student_id) ?? null,
+        quiz_results: quizResultsFor(p.student_id),
       };
     });
 

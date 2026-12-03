@@ -263,6 +263,99 @@ async function main() {
   }
 
   // ---------------------------------------------------------------------------
+  // Quiz attempts — migration 0041
+  // ---------------------------------------------------------------------------
+  //
+  // A score must never be writable by the student it describes, so the table has
+  // one policy (read your own) and no write policy at all. The attempt route
+  // inserts through the service role.
+  console.log('\nQuiz attempts');
+  {
+    const { data: profiles } = await service
+      .from('profiles')
+      .select('id, email')
+      .in('email', ['lejla@kursevi.test', 'emir@kursevi.test']);
+    const lejlaId = profiles.find((p) => p.email === 'lejla@kursevi.test').id;
+    const emirId = profiles.find((p) => p.email === 'emir@kursevi.test').id;
+
+    const { data: quiz } = await service
+      .from('quizzes')
+      .select('id, module_id, passing_score, modules!inner(course_id)')
+      .eq('modules.course_id', anaCourse.id)
+      .limit(1)
+      .single();
+
+    // Precondition, established rather than assumed (same reasoning as the
+    // pending purchase above): "can read own" and "cannot read another's" both
+    // need Lejla to have at least one attempt.
+    const { count } = await service
+      .from('quiz_attempts')
+      .select('id', { count: 'exact', head: true })
+      .eq('student_id', lejlaId);
+    if (!count) {
+      await service.from('quiz_attempts').insert({
+        module_id: quiz.module_id,
+        quiz_id: quiz.id,
+        student_id: lejlaId,
+        score: 100,
+        correct_count: 1,
+        question_count: 1,
+        passing_score: quiz.passing_score,
+        passed: true,
+      });
+    }
+
+    const own = await student.from('quiz_attempts').select('id, student_id');
+    check(
+      'student can read their own quiz attempts',
+      (own.data?.length ?? 0) > 0 && own.data.every((a) => a.student_id === lejlaId),
+      own.error?.message ?? `saw ${own.data?.length} rows`,
+    );
+
+    const emir = await signIn('emir@kursevi.test');
+    const others = await emir.from('quiz_attempts').select('id').eq('student_id', lejlaId);
+    check(
+      "student cannot read another student's quiz attempts",
+      !others.error && (others.data?.length ?? 0) === 0,
+      others.error?.message ?? `saw ${others.data?.length} rows`,
+    );
+
+    const forged = await emir
+      .from('quiz_attempts')
+      .insert({
+        module_id: quiz.module_id,
+        quiz_id: quiz.id,
+        student_id: emirId,
+        score: 100,
+        correct_count: 3,
+        question_count: 3,
+        passing_score: quiz.passing_score,
+        passed: true,
+      })
+      .select('id');
+    check(
+      'student cannot insert a quiz attempt (42501)',
+      forged.error?.code === '42501',
+      forged.error ? `code ${forged.error.code}` : 'insert succeeded',
+    );
+    // Should the policy ever regress, remove exactly the forged row and nothing
+    // Emir earned for real.
+    for (const row of forged.data ?? []) {
+      await service.from('quiz_attempts').delete().eq('id', row.id);
+    }
+
+    const anon = createClient(env.NEXT_PUBLIC_SUPABASE_URL, env.NEXT_PUBLIC_SUPABASE_ANON_KEY, {
+      auth: { autoRefreshToken: false, persistSession: false },
+    });
+    const anonRows = await anon.from('quiz_attempts').select('id');
+    check(
+      'anon reads no quiz attempts',
+      !anonRows.error && (anonRows.data?.length ?? 0) === 0,
+      anonRows.error?.message ?? `saw ${anonRows.data?.length} rows`,
+    );
+  }
+
+  // ---------------------------------------------------------------------------
   // Losing staff status revokes authoring — migrations 0019 and 0020
   // ---------------------------------------------------------------------------
   //

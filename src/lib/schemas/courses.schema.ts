@@ -113,7 +113,16 @@ export const courseStatsSchema = z
   .object({
     course_id: uuidSchema,
     module_count: z.number().int(),
-    modules: z.array(z.object({ id: uuidSchema, title: z.string(), order: z.number().int() })),
+    modules: z.array(
+      z.object({
+        id: uuidSchema,
+        title: z.string(),
+        order: z.number().int(),
+        has_quiz: z.boolean(),
+        /** The quiz's current threshold; null when the module has no quiz. */
+        passing_score: z.number().int().nullable(),
+      }),
+    ),
     enrolled_count: z.number().int(),
     requested_count: z.number().int(),
     denied_count: z.number().int(),
@@ -132,6 +141,20 @@ export const courseStatsSchema = z
         certificate: z
           .object({ id: uuidSchema, readable_id: z.string(), created_at: timestampSchema })
           .nullable(),
+        /**
+         * One entry per module that has a quiz, in module order. `passed` is
+         * also true for a pass recorded before attempts were stored (migration
+         * 0041) — those have `attempts: 0` and a null `best_score`.
+         */
+        quiz_results: z.array(
+          z.object({
+            module_id: uuidSchema,
+            attempts: z.number().int(),
+            best_score: z.number().int().nullable(),
+            last_attempt_at: timestampSchema.nullable(),
+            passed: z.boolean(),
+          }),
+        ),
       }),
     ),
   })

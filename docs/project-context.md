@@ -20,7 +20,7 @@ log the rule that page established, or the trap it hit.
 | `npm run db:seed`               | Re-seed. Destroys and recreates its own accounts + courses                              |
 | `npm run brand`                 | Regenerate logo/icons/share image/email template from `brand/` — after any change there |
 | `npm run make-admin -- <email>` | Promote an existing account to admin (first admin of a new installation)                |
-| `npm run db:verify-rls`         | **29 assertions** that teacher isolation still holds. Run after ANY policy change       |
+| `npm run db:verify-rls`         | **33 assertions** that teacher isolation still holds. Run after ANY policy change       |
 | `npm run db:types`              | Regenerate `src/types/database.types.ts` after a migration                              |
 | `npm run db:push`               | Apply migrations to the remote project (reads `SUPABASE_DB_PASSWORD` from `.env.local`) |
 | `npm run supabase -- …`         | Any other Supabase CLI command, run as **this** project's account                       |
@@ -717,7 +717,7 @@ purchase` shape `assertCourseAccess` exists to prevent — so a teacher clicking
   migrations 0016–0017 as `can_author_*()` predicates, not in application code, so
   every client (app, API docs "try it", psql) obeys them identically.
 - **Teacher isolation has a regression test.** `npm run db:verify-rls` signs in as
-  the seeded accounts with the _anon_ key and asserts 29 properties (a teacher
+  the seeded accounts with the _anon_ key and asserts 33 properties (a teacher
   can't see another's draft, can't edit their course, can't publish, can't reassign
   ownership, can't read unrelated profiles, …). Re-run it after any policy change.
   A check that used the service-role key would prove nothing.
@@ -1210,13 +1210,37 @@ purchase` shape `assertCourseAccess` exists to prevent — so a teacher clicking
   That is why this is an endpoint rather than something assembled client-side, and why
   `assertCanAuthorCourse` above it is doing real work.
 
-- Counting happens in JavaScript over four indexed reads. Honest at a course's scale; if
+- Counting happens in JavaScript over a handful of indexed reads. Honest at a course's scale; if
   one ever has thousands of students this wants to be a view or an RPC, and the signature
   would not change.
 
 - The stat cards link into the submissions and purchases queues **scoped by `?courseId`**,
   which meant teaching those two lists to read it from the URL. A link that promised
   filtering and delivered everything would have been worse than no link.
+
+### Quiz attempts are recorded (migration 0041)
+
+- **The contract requires staff to see quiz results**, and until 0041 there were none:
+  the attempt route computed a score, returned it and threw it away, leaving only
+  `module_progress.quiz_done` — and only on a pass. Every attempt, pass or fail, is now a
+  `quiz_attempts` row, and `/admin/courses/[id]` shows a polaznik × quiz table
+  (`<QuizResultsTable>`) to the admin and the owning teacher.
+
+- **The row is immutable and has no write policy.** One SELECT policy (own rows); no
+  INSERT/UPDATE/DELETE for anyone, because a score must never be writable by the student
+  it describes. The attempt route inserts with the service role, after scoring and
+  **before** progress is written, and an insert failure fails the request — the record
+  is the point. Staff read through `GET /api/admin/courses/:id/stats` on the service
+  role, exactly like `module_progress`. No `updated_at`, so no `set_updated_at()` trigger.
+
+- **`quiz_id` is `ON DELETE SET NULL`**, so deleting and rebuilding a quiz keeps the
+  history; `module_id` and `student_id` cascade. `passing_score` is a snapshot — the
+  threshold that decided `passed` then, not whatever the quiz says now.
+
+- **Passes from before 0041 have no score and cannot be backfilled.** The stats endpoint
+  computes `passed` as _any attempt passed **or** `quiz_done`_, so such a student arrives
+  as passed with `attempts: 0` and `best_score: null`, and the table says "Položen · bez
+  evidencije bodova". Never render that case as "not attempted".
 
 ### Purchases carry a payment reference (migration 0028)
 

@@ -1,25 +1,25 @@
 {
-  "updatedAt": "2026-12-01T14:47:57.213Z",
+  "updatedAt": "2026-12-03T13:37:30.493Z",
   "sections": {
     "database": {
       "label": "Baza podataka",
       "description": "Shema, RLS politike, okidači i migracije",
       "frontend": null,
       "backend": {
-        "version": "1.13.1",
-        "updatedAt": "2026-12-01T11:07:24.585Z"
+        "version": "1.14.0",
+        "updatedAt": "2026-12-03T13:37:30.493Z"
       }
     },
     "quizzes": {
       "label": "Kvizovi",
       "description": "Izrada kvizova i polaganje",
       "frontend": {
-        "version": "1.1.7",
-        "updatedAt": "2026-12-01T10:55:26.434Z"
+        "version": "1.2.0",
+        "updatedAt": "2026-12-03T13:37:30.493Z"
       },
       "backend": {
-        "version": "1.1.2",
-        "updatedAt": "2026-10-19T12:31:23.115Z"
+        "version": "1.1.3",
+        "updatedAt": "2026-12-03T13:37:30.493Z"
       }
     },
     "modules": {
@@ -158,28 +158,84 @@
       "label": "Obuke",
       "description": "Katalog, stranica obuke, izrada i pregled obuka",
       "frontend": {
-        "version": "1.7.8",
-        "updatedAt": "2026-12-01T10:55:26.434Z"
+        "version": "1.7.9",
+        "updatedAt": "2026-12-03T13:37:30.493Z"
       },
       "backend": {
-        "version": "1.4.2",
-        "updatedAt": "2026-12-01T10:55:26.434Z"
+        "version": "1.4.3",
+        "updatedAt": "2026-12-03T13:37:30.493Z"
       }
     },
     "core": {
       "label": "Jezgro",
       "description": "Zajedničke komponente, tema, rasporedi i infrastruktura",
       "frontend": {
-        "version": "1.25.0",
-        "updatedAt": "2026-12-01T14:47:57.213Z"
+        "version": "1.25.1",
+        "updatedAt": "2026-12-03T13:37:30.493Z"
       },
       "backend": {
-        "version": "1.8.3",
-        "updatedAt": "2026-12-01T10:55:26.434Z"
+        "version": "1.8.4",
+        "updatedAt": "2026-12-03T13:37:30.493Z"
       }
     }
   },
   "history": [
+    {
+      "at": "2026-12-03T13:37:30.493Z",
+      "section": "courses",
+      "layer": "frontend",
+      "from": "1.7.8",
+      "to": "1.7.9",
+      "files": 1
+    },
+    {
+      "at": "2026-12-03T13:37:30.493Z",
+      "section": "courses",
+      "layer": "backend",
+      "from": "1.4.2",
+      "to": "1.4.3",
+      "files": 2
+    },
+    {
+      "at": "2026-12-03T13:37:30.493Z",
+      "section": "quizzes",
+      "layer": "backend",
+      "from": "1.1.2",
+      "to": "1.1.3",
+      "files": 1
+    },
+    {
+      "at": "2026-12-03T13:37:30.493Z",
+      "section": "quizzes",
+      "layer": "frontend",
+      "from": "1.1.7",
+      "to": "1.2.0",
+      "files": 1
+    },
+    {
+      "at": "2026-12-03T13:37:30.493Z",
+      "section": "core",
+      "layer": "frontend",
+      "from": "1.25.0",
+      "to": "1.25.1",
+      "files": 1
+    },
+    {
+      "at": "2026-12-03T13:37:30.493Z",
+      "section": "core",
+      "layer": "backend",
+      "from": "1.8.3",
+      "to": "1.8.4",
+      "files": 1
+    },
+    {
+      "at": "2026-12-03T13:37:30.493Z",
+      "section": "database",
+      "layer": "backend",
+      "from": "1.13.1",
+      "to": "1.14.0",
+      "files": 1
+    },
     {
       "at": "2026-12-01T14:47:57.213Z",
       "section": "core",
@@ -922,62 +978,6 @@
       "layer": "frontend",
       "from": "1.3.0",
       "to": "1.3.1",
-      "files": 2
-    },
-    {
-      "at": "2026-10-19T12:31:23.115Z",
-      "section": "courses",
-      "layer": "frontend",
-      "from": "1.7.4",
-      "to": "1.7.5",
-      "files": 15
-    },
-    {
-      "at": "2026-10-19T12:31:23.115Z",
-      "section": "modules",
-      "layer": "frontend",
-      "from": "1.8.0",
-      "to": "1.8.1",
-      "files": 11
-    },
-    {
-      "at": "2026-10-19T12:31:23.115Z",
-      "section": "quizzes",
-      "layer": "frontend",
-      "from": "1.1.4",
-      "to": "1.1.5",
-      "files": 4
-    },
-    {
-      "at": "2026-10-19T12:31:23.115Z",
-      "section": "purchases",
-      "layer": "frontend",
-      "from": "1.6.2",
-      "to": "1.6.3",
-      "files": 8
-    },
-    {
-      "at": "2026-10-19T12:31:23.115Z",
-      "section": "tasks",
-      "layer": "frontend",
-      "from": "1.3.1",
-      "to": "1.3.2",
-      "files": 8
-    },
-    {
-      "at": "2026-10-19T12:31:23.115Z",
-      "section": "users",
-      "layer": "frontend",
-      "from": "1.4.1",
-      "to": "1.4.2",
-      "files": 4
-    },
-    {
-      "at": "2026-10-19T12:31:23.115Z",
-      "section": "auth",
-      "layer": "frontend",
-      "from": "1.3.5",
-      "to": "1.3.6",
       "files": 2
     }
   ]

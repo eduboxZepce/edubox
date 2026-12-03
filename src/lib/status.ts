@@ -90,3 +90,13 @@ export const deliveryStatus = (requested: boolean, deliveredAt: string | null): 
     ? { label: 'Zatražena dostava', color: 'warning' }
     : { label: 'Bez zahtjeva', color: 'default' };
 };
+
+/**
+ * One student's standing on one quiz. Only called once there is something to
+ * say — a pass, or at least one attempt; "never tried" renders as a dash.
+ *
+ * A fail is `warning`, not `error`: a failed quiz may be retaken, so it is work
+ * still in progress rather than a final outcome.
+ */
+export const quizResultStatus = (passed: boolean): StatusDisplay =>
+  passed ? { label: 'Položen', color: 'success' } : { label: 'Nije položen', color: 'warning' };

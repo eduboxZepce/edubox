@@ -21,6 +21,7 @@ import EmptyState from '@/components/feedback/EmptyState';
 import DataTable, { type DataTableColumn } from '@/components/data/DataTable';
 import StatCard from '@/components/data/StatCard';
 import StatusChip from '@/components/data/StatusChip';
+import QuizResultsTable from '@/components/courses/QuizResultsTable';
 import { useAdminCourse, useCourseStats } from '@/hooks/useCourses';
 import { formatDate } from '@/lib/format';
 import { publishStatus } from '@/lib/status';
@@ -255,6 +256,8 @@ export default function AdminCourseOverviewPage(props: PageProps<'/admin/courses
                       />
                     )}
                   </ContentCard>
+
+                  <QuizResultsTable stats={data} />
                 </>
               )}
             </QueryState>

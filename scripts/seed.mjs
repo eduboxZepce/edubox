@@ -434,7 +434,7 @@ async function seedFiles({ courseId, moduleByTitle }, task) {
 /* Student activity                                                            */
 /* -------------------------------------------------------------------------- */
 
-async function seedActivity(users, { courseId, moduleByTitle }) {
+async function seedActivity(users, { courseId, moduleByTitle }, quiz) {
   const purchases = unwrap(
     await supabase
       .from('purchases')
@@ -560,6 +560,38 @@ async function seedActivity(users, { courseId, moduleByTitle }) {
       },
     ]),
     'insert module_progress',
+  );
+
+  // The attempts behind Lejla's `quiz_done` above: one fail, then the pass, so
+  // the staff "Rezultati kvizova" table shows a best score and a count. Emir has
+  // none, which is the "not attempted" case. Scores are what the real route
+  // would compute for 3 questions (1/3 → 33 %, 3/3 → 100 %), and every object
+  // carries the same keys — a bulk insert sends NULL for an omitted one.
+  const attemptBase = {
+    module_id: quiz.module_id,
+    quiz_id: quiz.id,
+    student_id: users.lejla,
+    question_count: 3,
+    passing_score: quiz.passing_score,
+  };
+  unwrap(
+    await supabase.from('quiz_attempts').insert([
+      {
+        ...attemptBase,
+        score: 33,
+        correct_count: 1,
+        passed: false,
+        created_at: new Date(Date.now() - 2 * 86_400_000).toISOString(),
+      },
+      {
+        ...attemptBase,
+        score: 100,
+        correct_count: 3,
+        passed: true,
+        created_at: new Date(Date.now() - 86_400_000).toISOString(),
+      },
+    ]),
+    'insert quiz_attempts',
   );
 
   // The Git course has exactly one module and it is now complete, so the
@@ -720,8 +752,8 @@ async function main() {
   const content = await seedContent(users);
 
   log('\nCreating purchases, submissions and progress…');
-  await seedQuiz(content);
-  const activity = await seedActivity(users, content);
+  const quiz = await seedQuiz(content);
+  const activity = await seedActivity(users, content, quiz);
   await seedFiles(content, activity.task);
 
   log('\nCreating support issues and notifications…');

@@ -15,3 +15,4 @@ the files tools look for at the repo root: `README.md`, `CLAUDE.md` and `AGENTS.
 | [`build-specs/00-master-prompt.md`](build-specs/00-master-prompt.md)       | How the four specs were fed to the build                                                                                 |
 | `build-specs/01-…04-*.md`                                                  | Project setup, database, API docs, auth pages                                                                            |
 | [`build-specs/05-pages-to-build.md`](build-specs/05-pages-to-build.md)     | The original frontend page checklist                                                                                     |
+| **`tasks/`**                                                               | Open work items, written as briefs for a new session; deleted when done                                                  |

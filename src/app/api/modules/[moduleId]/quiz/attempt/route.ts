@@ -104,6 +104,30 @@ export const POST = withRoute(async (req, ctx: Ctx) => {
   const score = Math.round((correctCount / questions.length) * 100);
   const passed = score >= quiz.passing_score;
 
+  // Record the attempt — pass *and* fail — before anything else is written.
+  // Staff see these as quiz results (the contract requires them), so the record
+  // is the point of the request: if it cannot be stored, the request fails
+  // rather than handing the student a score nobody else will ever see.
+  //
+  // Service role, because `quiz_attempts` has no INSERT policy: a score must
+  // never be writable by the student it describes (migration 0041).
+  unwrapOne(
+    await svc
+      .from('quiz_attempts')
+      .insert({
+        module_id: moduleId,
+        quiz_id: quiz.id,
+        student_id: userId,
+        score,
+        correct_count: correctCount,
+        question_count: questions.length,
+        passing_score: quiz.passing_score,
+        passed,
+      })
+      .select('id')
+      .single(),
+  );
+
   let moduleCompleted = false;
   let certificateIssued = false;
 

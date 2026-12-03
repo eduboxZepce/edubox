@@ -50,6 +50,7 @@ export type Database = {
           updated_at: string
           updated_by: string | null
         }
+        ComputedFields: never
         Insert: {
           answer_id: string
           created_at?: string
@@ -90,6 +91,7 @@ export type Database = {
           updated_at: string
           updated_by: string | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           created_by?: string | null
@@ -134,6 +136,7 @@ export type Database = {
           updated_at: string
           updated_by: string | null
         }
+        ComputedFields: never
         Insert: {
           category?: string | null
           content?: string
@@ -175,6 +178,7 @@ export type Database = {
           updated_at: string
           updated_by: string | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           created_by?: string | null
@@ -207,6 +211,7 @@ export type Database = {
           updated_at: string
           updated_by: string | null
         }
+        ComputedFields: never
         Insert: {
           course_id: string
           created_at?: string
@@ -273,6 +278,7 @@ export type Database = {
           updated_at: string
           updated_by: string | null
         }
+        ComputedFields: never
         Insert: {
           category_id?: string | null
           created_at?: string
@@ -328,6 +334,7 @@ export type Database = {
           issue_id: string
           sender_id: string
         }
+        ComputedFields: never
         Insert: {
           body: string
           created_at?: string
@@ -370,6 +377,7 @@ export type Database = {
           subject: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           closed_at?: string | null
           closed_by?: string | null
@@ -415,6 +423,7 @@ export type Database = {
           updated_at: string
           updated_by: string | null
         }
+        ComputedFields: never
         Insert: {
           content?: string
           slug: string
@@ -450,6 +459,7 @@ export type Database = {
           updated_at: string
           updated_by: string | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           created_by?: string | null
@@ -493,6 +503,7 @@ export type Database = {
           updated_at: string
           updated_by: string | null
         }
+        ComputedFields: never
         Insert: {
           completed?: boolean
           created_at?: string
@@ -547,6 +558,7 @@ export type Database = {
           updated_by: string | null
           video_url: string | null
         }
+        ComputedFields: never
         Insert: {
           course_id: string
           created_at?: string
@@ -591,6 +603,7 @@ export type Database = {
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           email_enabled?: boolean
@@ -630,6 +643,7 @@ export type Database = {
           type: Database["public"]["Enums"]["notification_type"]
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           body: string
           created_at?: string
@@ -677,6 +691,7 @@ export type Database = {
           updated_at: string
           updated_by: string | null
         }
+        ComputedFields: never
         Insert: {
           account_number?: string | null
           address?: string | null
@@ -731,6 +746,7 @@ export type Database = {
           updated_at: string
           updated_by: string | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           created_by?: string | null
@@ -768,6 +784,7 @@ export type Database = {
           updated_at: string
           updated_by: string | null
         }
+        ComputedFields: never
         Insert: {
           course_id: string
           created_at?: string
@@ -819,6 +836,7 @@ export type Database = {
           updated_at: string
           updated_by: string | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           created_by?: string | null
@@ -847,6 +865,68 @@ export type Database = {
           },
         ]
       }
+      quiz_attempts: {
+        Row: {
+          correct_count: number
+          created_at: string
+          id: string
+          module_id: string
+          passed: boolean
+          passing_score: number
+          question_count: number
+          quiz_id: string | null
+          score: number
+          student_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          correct_count: number
+          created_at?: string
+          id?: string
+          module_id: string
+          passed: boolean
+          passing_score: number
+          question_count: number
+          quiz_id?: string | null
+          score: number
+          student_id: string
+        }
+        Update: {
+          correct_count?: number
+          created_at?: string
+          id?: string
+          module_id?: string
+          passed?: boolean
+          passing_score?: number
+          question_count?: number
+          quiz_id?: string | null
+          score?: number
+          student_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "quiz_attempts_module_id_fkey"
+            columns: ["module_id"]
+            isOneToOne: false
+            referencedRelation: "modules"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "quiz_attempts_quiz_id_fkey"
+            columns: ["quiz_id"]
+            isOneToOne: false
+            referencedRelation: "quizzes"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "quiz_attempts_student_id_fkey"
+            columns: ["student_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       quizzes: {
         Row: {
           created_at: string
@@ -857,6 +937,7 @@ export type Database = {
           updated_at: string
           updated_by: string | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           created_by?: string | null
@@ -896,6 +977,7 @@ export type Database = {
           updated_at: string
           updated_by: string | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           created_by?: string | null
@@ -939,6 +1021,7 @@ export type Database = {
           updated_at: string
           updated_by: string | null
         }
+        ComputedFields: never
         Insert: {
           attachment_deleted_at?: string | null
           attachment_path?: string | null
@@ -991,6 +1074,7 @@ export type Database = {
           updated_at: string
           updated_by: string | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           created_by?: string | null
@@ -1038,6 +1122,7 @@ export type Database = {
           updated_at: string
           updated_by: string | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           created_by?: string | null
@@ -1074,6 +1159,7 @@ export type Database = {
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           newsletter_opt_in?: boolean
@@ -1117,11 +1203,17 @@ export type Database = {
         Returns: boolean
       }
       has_approved_purchase: { Args: { p_course_id: string }; Returns: boolean }
-      is_admin: { Args: never; Returns: boolean }
-      is_staff: { Args: never; Returns: boolean }
-      is_teacher: { Args: never; Returns: boolean }
-      next_certificate_readable_id: { Args: never; Returns: string }
-      next_purchase_readable_id: { Args: never; Returns: string }
+      is_admin: { Args: Record<PropertyKey, never>; Returns: boolean }
+      is_staff: { Args: Record<PropertyKey, never>; Returns: boolean }
+      is_teacher: { Args: Record<PropertyKey, never>; Returns: boolean }
+      next_certificate_readable_id: {
+        Args: Record<PropertyKey, never>
+        Returns: string
+      }
+      next_purchase_readable_id: {
+        Args: Record<PropertyKey, never>
+        Returns: string
+      }
       owns_course: { Args: { p_course_id: string }; Returns: boolean }
       owns_issue: { Args: { p_issue_id: string }; Returns: boolean }
       owns_submission: { Args: { p_submission_id: string }; Returns: boolean }
