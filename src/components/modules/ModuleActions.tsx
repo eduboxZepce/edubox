@@ -117,8 +117,8 @@ export default function ModuleActions({
         description={
           <>
             Modul <strong>{currentModule.title}</strong> bit će trajno obrisan, zajedno sa svojim
-            kvizom, zadatkom i materijalima. Napredak studenata na ovom modulu se također briše. Ova
-            akcija se ne može poništiti.
+            kvizom, zadatkom i materijalima. Napredak polaznika i njihovi rezultati kvizova na ovom
+            modulu također se brišu. Ova akcija se ne može poništiti.
           </>
         }
         confirmLabel="Obriši modul"

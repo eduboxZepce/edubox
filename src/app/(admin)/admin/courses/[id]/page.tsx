@@ -132,7 +132,7 @@ export default function AdminCourseOverviewPage(props: PageProps<'/admin/courses
                   <Grid container spacing={2}>
                     <Grid size={{ xs: 6, md: statSpan }}>
                       <StatCard
-                        label="Upisanih studenata"
+                        label="Upisanih polaznika"
                         value={data.enrolled_count}
                         icon={PeopleOutlinedIcon}
                       />
@@ -194,7 +194,7 @@ export default function AdminCourseOverviewPage(props: PageProps<'/admin/courses
                   >
                     {data.students.length === 0 ? (
                       <EmptyState
-                        title="Još nema upisanih studenata"
+                        title="Još nema upisanih polaznika"
                         description={
                           data.requested_count > 0
                             ? 'Postoje zahtjevi koji čekaju odobrenje.'

@@ -53,8 +53,8 @@ export default function ModuleDeleteSection({
         sx={{ alignItems: { sm: 'center' }, justifyContent: 'space-between' }}
       >
         <Typography variant="body2" color="text.secondary">
-          Briše modul i sve što mu pripada — kviz, zadatak, materijale i napredak studenata na
-          njemu. Ostali moduli zadržavaju svoj redoslijed.
+          Briše modul i sve što mu pripada — kviz, zadatak i materijale, te napredak polaznika i
+          njihove rezultate kvizova. Ostali moduli zadržavaju svoj redoslijed.
         </Typography>
 
         <Button
