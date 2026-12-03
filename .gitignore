@@ -46,3 +46,8 @@ supabase/.branches/
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# client documents kept beside the code, not part of it
+/Zavrsni_izvjestaj_BizGrow.docx
+# Office lock files, created while a document is open in Word
+~$*
