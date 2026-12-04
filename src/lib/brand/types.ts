@@ -24,6 +24,20 @@ export type SiteStat = {
   live?: LiveStatKey;
 };
 
+/** One landing page photo. */
+export type HeroSlide = {
+  /** File name in `brand/hero/`. */
+  file: string;
+  /** Describes the photo for screen readers. Not a caption. */
+  alt: string;
+  /**
+   * CSS `object-position` — which part survives the crop (`'70% 30%'`). The
+   * hero is a wide band on desktop and a tall one on a phone, with the copy on
+   * the left, so point this at the subject. Defaults to the centre.
+   */
+  position?: string;
+};
+
 /** A colour for each scheme. Hex (`#rrggbb`), because email and the PDF need real values. */
 export type SchemeColor = {
   /** On the light scheme — dark enough to carry white text. */
@@ -55,10 +69,12 @@ export type BrandConfig = {
     secondary: SchemeColor;
   };
 
-  /** The landing page photo. The file is `brand/hero.jpg`. */
+  /**
+   * The landing page photos, cross-faded behind the hero copy. The first opens
+   * every visit; the others follow in a random order. At least one.
+   */
   hero: {
-    /** Describes the photo for screen readers. Not a caption. */
-    alt: string;
+    slides: HeroSlide[];
   };
 
   contact: {

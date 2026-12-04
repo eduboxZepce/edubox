@@ -3,12 +3,12 @@
 This repo is one client's site, but nothing client-specific is hard-coded in the app. Everything
 that differs between clients sits in three places:
 
-| What                                            | Where                              | Who changes it             |
-| ----------------------------------------------- | ---------------------------------- | -------------------------- |
-| Name, domain, colours, contact, company details | `brand/config.ts`                  | you, in the repo           |
-| Logo, landing photo, (optional) share image     | `brand/logo.svg`, `brand/hero.jpg` | you, in the repo           |
-| Keys and per-environment settings               | env vars (`.env.local`, Vercel)    | you, in each service       |
-| Payment details, legal texts, courses, blog     | the database                       | the client's admin, in-app |
+| What                                            | Where                           | Who changes it             |
+| ----------------------------------------------- | ------------------------------- | -------------------------- |
+| Name, domain, colours, contact, company details | `brand/config.ts`               | you, in the repo           |
+| Logo, landing photos, (optional) share image    | `brand/logo.svg`, `brand/hero/` | you, in the repo           |
+| Keys and per-environment settings               | env vars (`.env.local`, Vercel) | you, in each service       |
+| Payment details, legal texts, courses, blog     | the database                    | the client's admin, in-app |
 
 Setting up a new client means: copy the repo, fill in `brand/`, create the outside accounts
 (Supabase, Resend, ImprovMX, Google, Vercel), and put their keys into env vars. Do the parts in
@@ -71,19 +71,19 @@ keep; `npm run versions:init` rebuilds it from the new repo's git history if you
 
 Open it and replace every value. Each field is commented; the ones that matter most:
 
-| Field              | Example                                 | Notes                                                                                                                                 |
-| ------------------ | --------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------- |
-| `url`              | `https://www.akademija.ba`              | The production address. `https`, no trailing slash. If it starts with `www.`, the bare domain redirects to it automatically.          |
-| `name`             | `Akademija Mostar`                      | The full brand. Emails, certificate, page titles.                                                                                     |
-| `shortName`        | `Akademija`                             | Next to the logo, and the " — Akademija" suffix on every page title.                                                                  |
-| `tagline`          | `online obuke sa certifikatom`          | Starts lower-case; shown after the name on the home page and share image.                                                             |
-| `colors.primary`   | `{ light: '#e8590c', dark: '#ff922b' }` | `light` must be dark enough for white text on it. `dark` is a lighter tint for dark mode. Button text colour is chosen automatically. |
-| `colors.secondary` | `{ light: '#7b3fe4', dark: '#a479ff' }` | Accent, used at the far end of the brand gradients.                                                                                   |
-| `hero.alt`         | `Učionica s laptopima`                  | Describes `brand/hero.jpg` for screen readers.                                                                                        |
-| `contact.*`        | `info@akademija.ba`, phone, hours       | Public contact details. `contact.email` must be an address you create in Part 5.                                                      |
-| `stats`            | `[]`                                    | **Start with `[]`** (hides the band). Don't carry over another client's numbers.                                                      |
-| `social`           | `{ label: 'Instagram', href: '' }`      | Empty `href` = not shown.                                                                                                             |
-| `company.*`        | legal name, address, ID broj (JIB)      | Footer, emails, and the `{{company.*}}` placeholders in the terms and privacy policy.                                                 |
+| Field              | Example                                                                          | Notes                                                                                                                                                                            |
+| ------------------ | -------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `url`              | `https://www.akademija.ba`                                                       | The production address. `https`, no trailing slash. If it starts with `www.`, the bare domain redirects to it automatically.                                                     |
+| `name`             | `Akademija Mostar`                                                               | The full brand. Emails, certificate, page titles.                                                                                                                                |
+| `shortName`        | `Akademija`                                                                      | Next to the logo, and the " — Akademija" suffix on every page title.                                                                                                             |
+| `tagline`          | `online obuke sa certifikatom`                                                   | Starts lower-case; shown after the name on the home page and share image.                                                                                                        |
+| `colors.primary`   | `{ light: '#e8590c', dark: '#ff922b' }`                                          | `light` must be dark enough for white text on it. `dark` is a lighter tint for dark mode. Button text colour is chosen automatically.                                            |
+| `colors.secondary` | `{ light: '#7b3fe4', dark: '#a479ff' }`                                          | Accent, used at the far end of the brand gradients.                                                                                                                              |
+| `hero.slides`      | `[{ file: '1-ucionica.jpg', alt: 'Učionica s laptopima', position: '70% 40%' }]` | One entry per photo in `brand/hero/`. `alt` describes it for screen readers; `position` (CSS `object-position`) aims the crop at the subject. The first entry opens every visit. |
+| `contact.*`        | `info@akademija.ba`, phone, hours                                                | Public contact details. `contact.email` must be an address you create in Part 5.                                                                                                 |
+| `stats`            | `[]`                                                                             | **Start with `[]`** (hides the band). Don't carry over another client's numbers.                                                                                                 |
+| `social`           | `{ label: 'Instagram', href: '' }`                                               | Empty `href` = not shown.                                                                                                                                                        |
+| `company.*`        | legal name, address, ID broj (JIB)                                               | Footer, emails, and the `{{company.*}}` placeholders in the terms and privacy policy.                                                                                            |
 
 Picking a dark-mode colour: take the `light` colour and make it noticeably lighter and a bit
 more saturated (any colour picker's HSL slider: lightness +15–20%). It only has to read well on
@@ -94,7 +94,7 @@ near-black.
 | File                 | What to put there                                                                                                                                                                                                                                      |
 | -------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
 | `brand/logo.svg`     | **The mark only — no brand name in it.** The name is always set as text next to it. Any aspect ratio, any colours. Must be SVG; if the client only has a PNG, ask their designer for the SVG.                                                          |
-| `brand/hero.jpg`     | The landing page background photo. Landscape, at least 1600 px wide. `.png` or `.webp` also work. The left part sits behind the text panel, so a busy left half is fine but not ideal.                                                                 |
+| `brand/hero/`        | The landing page background photos, cross-faded (one is enough). Landscape, at least 1600 px wide; list each in `hero.slides`. The left part sits behind the copy and a dark scrim, so pick shots whose subject is right of centre.                    |
 | `brand/og-image.jpg` | **Optional.** A designed 1200×630 share image (what Facebook/LinkedIn/Viber show). Without it, one is generated from the logo, name, tagline and colours.                                                                                              |
 | `brand/credits/`     | **Optional.** Logos shown beside `credits` in the footer (the developer, the funded programme). Transparent PNGs cropped to the logo, displayed in file-name order — name them `1-….png`, `2-….png`. Without any, the footer shows the sentence alone. |
 
@@ -388,7 +388,7 @@ message that arrives in the Gmail inbox, and **Reply** goes to the visitor.
 
 - [ ] New GitHub repo; this code pushed to it
 - [ ] `brand/config.ts` fully replaced (search it for the previous client's name, there should be none)
-- [ ] `brand/logo.svg`, `brand/hero.jpg` replaced; `npm run brand` run; outputs committed
+- [ ] `brand/logo.svg`, `brand/hero/` replaced (and `hero.slides` updated); `npm run brand` run; outputs committed
 - [ ] Domain bought; nameservers on Vercel
 - [ ] Supabase project created; migrations pushed (`npm run db:push`)
 - [ ] Supabase Auth: Site URL, redirect URLs, Confirm email on, confirmation template + subject pasted

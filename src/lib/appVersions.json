@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-03T13:37:35.979Z",
+  "updatedAt": "2026-12-04T09:06:20.956Z",
   "sections": {
     "database": {
       "label": "Baza podataka",
@@ -146,8 +146,8 @@
       "label": "Javni sajt",
       "description": "Naslovna, blog, kontakt, SEO i javno zaglavlje",
       "frontend": {
-        "version": "1.32.0",
-        "updatedAt": "2026-12-01T14:47:57.213Z"
+        "version": "1.33.0",
+        "updatedAt": "2026-12-04T09:06:20.956Z"
       },
       "backend": {
         "version": "1.2.2",
@@ -170,8 +170,8 @@
       "label": "Jezgro",
       "description": "Zajedničke komponente, tema, rasporedi i infrastruktura",
       "frontend": {
-        "version": "1.25.1",
-        "updatedAt": "2026-12-03T13:37:30.493Z"
+        "version": "1.26.0",
+        "updatedAt": "2026-12-04T09:06:20.956Z"
       },
       "backend": {
         "version": "1.8.4",
@@ -180,6 +180,22 @@
     }
   },
   "history": [
+    {
+      "at": "2026-12-04T09:06:20.956Z",
+      "section": "core",
+      "layer": "frontend",
+      "from": "1.25.1",
+      "to": "1.26.0",
+      "files": 9
+    },
+    {
+      "at": "2026-12-04T09:06:20.956Z",
+      "section": "public",
+      "layer": "frontend",
+      "from": "1.32.0",
+      "to": "1.33.0",
+      "files": 8
+    },
     {
       "at": "2026-12-03T13:37:35.979Z",
       "section": "courses",
@@ -962,22 +978,6 @@
       "layer": "frontend",
       "from": "1.1.0",
       "to": "1.1.1",
-      "files": 5
-    },
-    {
-      "at": "2026-10-19T12:31:23.115Z",
-      "section": "notifications",
-      "layer": "frontend",
-      "from": "1.1.1",
-      "to": "1.1.2",
-      "files": 2
-    },
-    {
-      "at": "2026-10-19T12:31:23.115Z",
-      "section": "settings",
-      "layer": "frontend",
-      "from": "1.4.0",
-      "to": "1.4.1",
       "files": 5
     }
   ]

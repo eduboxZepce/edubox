@@ -2031,13 +2031,10 @@ course-scoped page, add it there or it is URL-only.
   the animated mark itself is small (the auth pages' phone header). The hero disc grew to
   148 px at `md` so the icons read there.
 
-- **The hero photo is a real class, chosen for where the scrim falls.** Of two shots
-  supplied, the one used has only a door and a table on its left — the part the scrim
-  covers — so the participants sit in the clear middle and the instructor on the right.
-  The other put the participants under the scrim and left a CNC machine as the subject.
-  The source was a 1200 px phone photo; `brand/hero.jpg` is it cropped (ceiling and
-  foreground monitor), slightly warmed and upscaled to 2100 px. A sharper original of
-  the same shot is the upgrade if one exists.
+- ~~**The hero photo is a real class, chosen for where the scrim falls.**~~ **Replaced** by
+  five stock workshop photos that cross-fade — see "The hero is a slideshow" below. The
+  rule that chose it still holds: a photo earns the hero by where its subject sits
+  relative to the scrim.
 
 - **The hero is no longer a card on a photo.** A large white panel (and, briefly, a second
   disc for the logo) covered most of the picture. The copy now sits directly on the photo —
@@ -2050,6 +2047,35 @@ course-scoped page, add it there or it is URL-only.
 - **The public bar drops three links between `sm` and `md`** (Početna, Kako funkcionira,
   Blog — `wideOnly` in `NAV_LINKS`). With "O nama" added, six links plus both buttons
   wrapped onto two lines at 600px. The logo still goes home and all three are in the footer.
+
+### The hero is a slideshow (`<HeroSlideshow>`)
+
+- **Five photos in `brand/hero/`, listed in `hero.slides` with alt text and a focal
+  point.** A slow cross-fade (7 s hold, 1.6 s dissolve, a 6% push-in) rather than one
+  random photo per visit: the page is cached for an hour (`revalidate = 3600`), so a
+  server-side random pick would be the same for everyone in that hour, and a client-side
+  pick would swap the largest paint after hydration — a visible flash.
+
+- **The first photo is fixed and the rest are shuffled per visit.** Slide one is in the
+  server HTML with `preload` (the `priority` prop is deprecated in Next 16); the shuffle
+  runs after mount, so the server and client renders agree. Only the current and next
+  photos are mounted, and the timer waits for the next one's `onLoad` — five full-width
+  downloads at once would compete with the first paint.
+
+- **`prefers-reduced-motion` gets the first photo, still.** No cycling, no push-in.
+
+- **`position` is load-bearing.** The hero is about 3:1 on a desktop and portrait on a
+  phone, so a 3:2 photo loses its top and bottom on one and its sides on the other. Each
+  focal point was chosen from mock crops at 1920×640 and 390×600 with the scrim drawn on.
+
+- **The sources were edited once, in `brand/hero/`**, not in the generator: downscaled
+  from 4–8K Pexels originals to 2560 px, the workshop-teacher shot **mirrored** so both
+  faces sit right of centre, its shadows lifted, the magenta fabric desaturated to 72% so
+  it does not fight the teal scrim, and a light shared saturation pull so the five read as
+  one set. Re-running `npm run brand` re-encodes them; it does not re-apply the edits.
+
+- **The slides' wrapper is `isolation: isolate`.** The incoming slide gets `z-index: 1`;
+  without its own stacking context it would rise above the scrim that follows it.
 
 ### The footer carries the funding credit (`SITE.credits`)
 
@@ -2314,7 +2340,7 @@ course-scoped page, add it there or it is URL-only.
 ### One client per copy of the repo: the `brand/` folder
 
 - **Everything that makes this one client's site lives in `brand/`** — `config.ts` (name,
-  domain, colours, contact, company, stats), `logo.svg`, `hero.jpg`, optionally
+  domain, colours, contact, company, stats), `logo.svg`, `hero/`, optionally
   `og-image.jpg` — plus env vars and the database. A new client is a copy of the repo with
   that folder replaced; `docs/guides/new-client-setup.md` is the whole checklist. **No
   component may hard-code a brand fact, colour or domain** — read `SITE` (or
@@ -2328,7 +2354,7 @@ course-scoped page, add it there or it is URL-only.
 
 - **`npm run brand` derives every brand file; none is edited by hand.** From `brand/` it
   writes `public/logo.svg`, `src/app/icon.svg` + `favicon.ico` + `apple-icon.png`, the
-  manifest icons, `public/email-logo.png`, the share card and the hero photo under
+  manifest icons, `public/email-logo.png`, the share card and the hero photos under
   `public/brand/`, `supabase/templates/confirmation.html` (from
   `scripts/templates/confirmation.html`), and `src/lib/brand/assets.generated.ts` with the
   sizes, paths and the certificate mark. Output is deterministic — re-running on an

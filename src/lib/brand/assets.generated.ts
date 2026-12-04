@@ -7,7 +7,44 @@ export const BRAND_ASSETS = {
   logo: { src: '/logo.svg', width: 120, height: 120 },
   /** The size the email header shows `public/email-logo.png` at. */
   emailLogo: { src: '/email-logo.png', width: 29, height: 29 },
-  heroImage: '/brand/hero-b55013c2.jpg',
+  /** The hero photos (`brand/hero/`), in `hero.slides` order; the first opens every visit. */
+  heroImages: [
+    {
+      src: '/brand/hero-36c9a0e0.jpg',
+      width: 2560,
+      height: 1707,
+      alt: 'CNC glodalica u proizvodnoj hali, iza nje trojica muškaraca u razgovoru',
+      position: '72% 35%',
+    },
+    {
+      src: '/brand/hero-63bbf49c.jpg',
+      width: 2560,
+      height: 1702,
+      alt: 'Dvojica stolara nagnuta nad nacrtima na radnom stolu',
+      position: '80% 20%',
+    },
+    {
+      src: '/brand/hero-316052c3.jpg',
+      width: 2560,
+      height: 1707,
+      alt: 'Iskusni majstor pokazuje mladiću rad na alatu u radionici',
+      position: '60% 15%',
+    },
+    {
+      src: '/brand/hero-81db6d1e.jpg',
+      width: 2560,
+      height: 1707,
+      alt: 'Dvoje ljudi u radnim kombinezonima pred zidom s alatom u stolarskoj radionici',
+      position: '85% 15%',
+    },
+    {
+      src: '/brand/hero-73cb302e.jpg',
+      width: 2560,
+      height: 1920,
+      alt: 'Ruke nekoliko ljudi kroje šareno platno makazama',
+      position: '60% 50%',
+    },
+  ],
   /** Logos beside the footer credits, in display order (`brand/credits/`); empty when there are none. */
   creditsImages: [
     { src: '/brand/credits-10ce0446.png', width: 408, height: 240 },

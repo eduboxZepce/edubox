@@ -4,13 +4,14 @@
  * ─────────────────────────────────────────────────────────────────────────────
  *
  * Setting the platform up for a new client means editing this file, replacing
- * the two images beside it, running `npm run brand`, and filling in the
+ * the images beside it, running `npm run brand`, and filling in the
  * environment variables. The full checklist (accounts, keys, DNS) is
  * `docs/guides/new-client-setup.md`.
  *
  *   brand/config.ts   ← this file: name, domain, colours, contact, company
  *   brand/logo.svg    ← the logo mark (no text), any aspect ratio
- *   brand/hero.jpg    ← the landing page photo, landscape, ≥ 1600 px wide
+ *   brand/hero/       ← the landing page photos, landscape, ≥ 1600 px wide,
+ *                       listed (with alt text) under `hero` below
  *   brand/og-image.jpg  (optional) a designed 1200×630 share image; without it
  *                       one is generated from the logo, name and colours
  *   brand/credits/      (optional) logos beside `credits` in the footer —
@@ -66,8 +67,41 @@ export const BRAND: BrandConfig = {
     secondary: { light: '#2b6cc4', dark: '#7aa7f0' },
   },
 
+  /*
+   * The landing page photos, in `brand/hero/`. The first is what every visit
+   * opens on (it is in the server HTML); the rest follow in a new random order
+   * on each visit. `position` is CSS `object-position`: the photo is cropped to
+   * a wide band on desktop and a tall one on a phone, and the copy sits on the
+   * left (bottom on a phone), so aim it at the subject on the right.
+   */
   hero: {
-    alt: 'Predavač drži obuku grupi polaznika u učionici s CNC mašinama',
+    slides: [
+      {
+        file: '1-cnc-radionica.jpg',
+        alt: 'CNC glodalica u proizvodnoj hali, iza nje trojica muškaraca u razgovoru',
+        position: '72% 35%',
+      },
+      {
+        file: '2-rad-za-stolom.jpg',
+        alt: 'Dvojica stolara nagnuta nad nacrtima na radnom stolu',
+        position: '80% 20%',
+      },
+      {
+        file: '3-majstor-i-polaznik.jpg',
+        alt: 'Iskusni majstor pokazuje mladiću rad na alatu u radionici',
+        position: '60% 15%',
+      },
+      {
+        file: '4-radionica.jpg',
+        alt: 'Dvoje ljudi u radnim kombinezonima pred zidom s alatom u stolarskoj radionici',
+        position: '85% 15%',
+      },
+      {
+        file: '5-krojenje.jpg',
+        alt: 'Ruke nekoliko ljudi kroje šareno platno makazama',
+        position: '60% 50%',
+      },
+    ],
   },
 
   contact: {

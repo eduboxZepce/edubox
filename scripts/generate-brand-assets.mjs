@@ -13,7 +13,8 @@
  * - `brand/config.ts`   — name, tagline, colours, contact, company
  * - `brand/logo.svg`    — the mark, without the brand name beside it (the name
  *                         is set as text next to it everywhere)
- * - `brand/hero.jpg`    — the landing page photo (`.jpeg`, `.png`, `.webp` work too)
+ * - `brand/hero/`       — the landing page photos, listed in `hero.slides` in
+ *                         the config with their alt text and focal point
  * - `brand/og-image.jpg` — optional; a designed 1200×630 share image. Without
  *                         it, one is generated from the logo, name and colours.
  * - `brand/credits/`    — optional; logos shown beside `credits` in the footer
@@ -30,12 +31,12 @@
  * | `public/icon-192.png`, `icon-512.png`  | web app manifest, Organization structured data |
  * | `public/email-logo.png`                | every email header (Gmail cannot show SVG)    |
  * | `public/brand/og-<hash>.jpg`           | default share image (`DEFAULT_OG_IMAGE`)      |
- * | `public/brand/hero-<hash>.jpg`         | the landing page hero                         |
+ * | `public/brand/hero-<hash>.jpg`         | one per photo in `brand/hero/`, for the hero  |
  * | `public/brand/credits-<hash>.png`      | one per logo in `brand/credits/`, for the footer |
  * | `src/lib/brand/assets.generated.ts`    | sizes and paths of the above, certificate mark |
  * | `supabase/templates/confirmation.html` | paste into Supabase → Auth → Email Templates  |
  *
- * ## Why the photo and the share image get a hash in their name
+ * ## Why the photos and the share image get a hash in their name
  *
  * Next's image optimiser caches per URL, not per file contents, so replacing
  * `public/hero.jpg` in place kept serving the old picture at some widths and
@@ -265,7 +266,7 @@ const emailLogo = await png(placedLogo(emailWidth * 3, emailHeight * 3));
 await writeFile(at('public/email-logo.png'), emailLogo);
 log('public/email-logo.png', `${emailWidth}×${emailHeight} @3x  ${kb(emailLogo)}`);
 
-// --- Hashed images: hero photo and share card -------------------------------------
+// --- Hashed images: hero photos and share card ------------------------------------
 
 const brandDir = at('public/brand/');
 await mkdir(brandDir, { recursive: true });
@@ -278,20 +279,28 @@ async function writeHashed(prefix, buffer, extension = 'jpg') {
   return `/brand/${name}`;
 }
 
-const heroSource = ['hero.jpg', 'hero.jpeg', 'hero.png', 'hero.webp'].find((name) =>
-  existsSync(at(`brand/${name}`)),
-);
-if (!heroSource) fail('brand/hero.jpg is missing. Put the landing page photo there.');
-// 2560 px covers a full-width hero on a large 2× display; anything beyond that
-// is repository weight nobody sees, since next/image resizes from this anyway.
-const hero = await sharp(await readFile(at(`brand/${heroSource}`)))
-  .rotate()
-  .resize({ width: 2560, withoutEnlargement: true })
-  .jpeg({ quality: 82, mozjpeg: true })
-  .toBuffer();
-const heroMeta = await sharp(hero).metadata();
-const heroPath = await writeHashed('hero', hero);
-log(`public${heroPath}`, `${heroMeta.width}×${heroMeta.height}  ${kb(hero)}`);
+// The hero photos, in the order `hero.slides` lists them — the first is the one
+// every visit opens on. Alt text and focal point ride along into the generated
+// module so the component reads one list rather than zipping two.
+const heroSlides = BRAND.hero?.slides ?? [];
+if (heroSlides.length === 0)
+  fail('hero.slides in brand/config.ts is empty. List at least one photo.');
+const heroImages = [];
+for (const slide of heroSlides) {
+  const source = `brand/hero/${slide.file}`;
+  if (!existsSync(at(source))) fail(`${source} is missing (listed in hero.slides).`);
+  // 2560 px covers a full-width hero on a large 2× display; anything beyond
+  // that is repository weight nobody sees, since next/image resizes from this.
+  const hero = await sharp(await readFile(at(source)))
+    .rotate()
+    .resize({ width: 2560, withoutEnlargement: true })
+    .jpeg({ quality: 82, mozjpeg: true })
+    .toBuffer();
+  const { width, height } = await sharp(hero).metadata();
+  const src = await writeHashed('hero', hero);
+  heroImages.push({ src, width, height, alt: slide.alt, position: slide.position ?? '50% 50%' });
+  log(`public${src}`, `${width}×${height}  ${kb(hero)}  (${slide.file})`);
+}
 
 let ogImage;
 if (existsSync(at('brand/og-image.jpg'))) {
@@ -435,7 +444,8 @@ export const BRAND_ASSETS = {
   logo: { src: '/logo.svg', width: ${logo.width}, height: ${logo.height} },
   /** The size the email header shows \`public/email-logo.png\` at. */
   emailLogo: { src: '/email-logo.png', width: ${emailWidth}, height: ${emailHeight} },
-  heroImage: '${heroPath}',
+  /** The hero photos (\`brand/hero/\`), in \`hero.slides\` order; the first opens every visit. */
+  heroImages: ${JSON.stringify(heroImages)},
   /** Logos beside the footer credits, in display order (\`brand/credits/\`); empty when there are none. */
   creditsImages: ${JSON.stringify(creditsImages)},
   ogImage: { src: '${ogPath}', width: 1200, height: 630 },

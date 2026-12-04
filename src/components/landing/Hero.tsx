@@ -1,5 +1,4 @@
 // components/landing/Hero.tsx
-import Image from 'next/image';
 import ArrowForwardRoundedIcon from '@mui/icons-material/ArrowForwardRounded';
 import Box from '@mui/material/Box';
 import Button from '@mui/material/Button';
@@ -7,15 +6,20 @@ import Container from '@mui/material/Container';
 import Stack from '@mui/material/Stack';
 import Typography from '@mui/material/Typography';
 import AnimatedLogo from '@/components/brand/AnimatedLogo';
+import HeroSlideshow from '@/components/landing/HeroSlideshow';
 import Reveal from '@/components/landing/Reveal';
 import { MARKETING_BLEED } from '@/components/layout/marketingGutter';
 import { BRAND_ASSETS } from '@/lib/brand/assets.generated';
-import { SITE } from '@/lib/siteConfig';
 
 /**
  * Hero section for the landing page — the first thing a visitor sees.
  *
- * ## The photo carries it
+ * ## The photos carry it
+ *
+ * The photos from `brand/hero/` cross-fade behind the copy — the first one
+ * fixed, the rest in a random order per visit; `<HeroSlideshow>` explains the
+ * choices. Every one is picked (and given a focal point in `brand/config.ts`)
+ * so its subject sits right of centre, where the scrim has faded out.
  *
  * The copy used to sit in a large white card that, together with a second
  * panel for the animated logo, covered most of the photograph. Now the photo
@@ -64,16 +68,7 @@ export default function Hero() {
         color: 'common.white',
       }}
     >
-      <Box sx={{ position: 'absolute', inset: 0 }}>
-        <Image
-          src={BRAND_ASSETS.heroImage}
-          alt={SITE.hero.alt}
-          fill
-          sizes="100vw"
-          style={{ objectFit: 'cover' }}
-          priority
-        />
-      </Box>
+      <HeroSlideshow slides={BRAND_ASSETS.heroImages} />
 
       {/* The scrim: dark brand teal behind the copy, clear across the right half. */}
       <Box
